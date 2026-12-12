@@ -2,6 +2,16 @@
 
 [下载 v0.26.0 工具包](https://github.com/taozhejun/smartlad/releases/download/v0.26.0/smartlad.zip) · [全部版本](https://github.com/taozhejun/smartlad/releases) · [MIT](LICENSE)
 
+## 支持版本与验证范围
+
+| 项目 | 版本与范围 |
+| --- | --- |
+| 原厂软件 | 开发机安装 **STEP 7-Micro/WIN SMART V2.5**，工具处理 S7-200 SMART 的 `.smart` 工程。 |
+| PLC 机型 | CPU 切换支持 ST40、ST60、SR30、SR40、SR60。 |
+| 运行环境 | Python 3.12 及以上，已用 3.14 测试。离线编辑只需标准库。 |
+
+40 份配置均可逐字节复现参考工程。已有示例的原厂编译记录见[更新记录](CHANGELOG.md)，未逐项核实编辑器小版本。其他版本兼容性未验证。
+
 SMART 离线工程工具（名字取自 SMART + LAD 梯形图）。
 
 离线修改西门子 S7-200 SMART（STEP 7-Micro/WIN SMART）`.smart` 工程文件的 Python 工具。用一份 JSON 配置描述要做的改动（按名称写指令、子程序、符号、硬件、PROFINET 设置），工具直接改写工程文件，再交给 Micro/WIN 打开、编译。
