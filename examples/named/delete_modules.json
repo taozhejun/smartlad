@@ -1,0 +1,10 @@
+{
+  "source": "../../samples/hw_D_SR60_2DE16_DR08.smart",
+  "output": "../output/delete_modules.smart",
+  "hardware": {
+    "modules": [
+      "DE16",
+      "DE16"
+    ]
+  }
+}

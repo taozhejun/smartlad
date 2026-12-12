@@ -1,0 +1,31 @@
+{
+  "output": "delete_subroutine_gap.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": false,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "35bf5f32b5a1df4f9dd1fc509dd9d07be1bd28dba6fbb227f20b0eac0b892ccb",
+  "edited_networks": [
+    {
+      "network": 9,
+      "action": "delete"
+    }
+  ],
+  "deleted_pous": [
+    {
+      "name": "SBR_0",
+      "number": 0,
+      "networks": 10,
+      "last_block": false,
+      "highest_number": false,
+      "gap": true
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "source": "../output/symbol_cleanup.smart",
+  "output": "../output/io_symbols.smart",
+  "address_check": "error",
+  "symbol_edits": [
+    {
+      "name": "CPU_输入0",
+      "action": "modify",
+      "rename": "启动按钮",
+      "comment": "I0.0 现场启动按钮"
+    },
+    {
+      "name": "CPU_输入1",
+      "action": "modify",
+      "comment": "I0.1 只改注释"
+    },
+    {
+      "name": "CPU_输出7",
+      "action": "modify",
+      "rename": "运行指示灯",
+      "comment": "Q0.7 运行指示"
+    }
+  ],
+  "instructions": [
+    {
+      "instruction": "COIL",
+      "enable": [
+        "启动按钮",
+        "!CPU_输入1"
+      ],
+      "OUT": "运行指示灯",
+      "comment": "用改名后的 I/O 符号"
+    }
+  ]
+}

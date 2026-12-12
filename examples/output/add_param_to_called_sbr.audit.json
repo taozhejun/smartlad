@@ -1,0 +1,108 @@
+{
+  "output": "add_param_to_called_sbr.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "1981a65a4072bd5b71fa7ce17efffcf25203b1da6484a680f02f34bd144ca124",
+  "sbr_params": [
+    {
+      "pou": "SBR_0",
+      "name": "TESTIN3",
+      "dir": "IN",
+      "type": "BOOL",
+      "address": "L0.2",
+      "moved": [
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1"
+      ],
+      "comment": "第三个能流输入"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_W",
+      "dir": "IN",
+      "type": "WORD",
+      "address": "LW1",
+      "moved": [
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1",
+        "IO_INT",
+        "IO_DW",
+        "IO_DI",
+        "IO_R",
+        "TESTOUT",
+        "TESTOUT1",
+        "OUT_DI",
+        "OUT_R"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "IO_W",
+      "dir": "IN_OUT",
+      "type": "WORD",
+      "address": "LW18",
+      "moved": [
+        "TESTOUT",
+        "TESTOUT1",
+        "OUT_DI",
+        "OUT_R"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "OUT_W",
+      "dir": "OUT",
+      "type": "WORD",
+      "address": "LW29",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "T_X",
+      "dir": "TEMP",
+      "type": "INT",
+      "address": "LW31",
+      "moved": []
+    }
+  ],
+  "calls_updated": [
+    {
+      "pou": "MAIN",
+      "network": 11,
+      "sbr": "SBR_0",
+      "added": {
+        "TESTIN3": "V3600.0",
+        "P_W": 1000,
+        "IO_W": "VW3602",
+        "OUT_W": "VW3604"
+      }
+    },
+    {
+      "pou": "MAIN",
+      "network": 12,
+      "sbr": "SBR_0",
+      "added": {
+        "TESTIN3": {
+          "or": [
+            "V3600.1",
+            "V3600.2"
+          ]
+        },
+        "P_W": "VW3610",
+        "IO_W": "VW3602",
+        "OUT_W": "VW3606"
+      }
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

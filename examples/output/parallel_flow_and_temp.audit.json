@@ -1,0 +1,132 @@
+{
+  "output": "parallel_flow_and_temp.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_0",
+        "enable": {
+          "or": [
+            "V3200.0",
+            "V3200.1"
+          ]
+        },
+        "title": "调用SBR_0（EN两路并联，TESTIN一个触点）",
+        "bindings": {
+          "TESTIN": "V3200.2",
+          "TESTIN1": "V3201.0",
+          "TESTINOUT": "V3201.1",
+          "TESTINOUT1": "V3201.2",
+          "TESTOUT": "V3202.0",
+          "TESTOUT1": "V3202.1"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 0,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": true,
+      "title": "调用SBR_0（EN两路并联，TESTIN一个触点）",
+      "network": 11
+    },
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_0",
+        "enable": [
+          "V3200.3",
+          {
+            "or": [
+              "V3200.4",
+              [
+                "V3200.5",
+                "!V3200.6"
+              ],
+              "V3200.7"
+            ]
+          }
+        ],
+        "title": "调用SBR_0（EN串联加三路并联，TESTIN串联两个触点）",
+        "bindings": {
+          "TESTIN": [
+            "V3203.0",
+            "!V3203.1"
+          ],
+          "TESTIN1": "V3204.0",
+          "TESTINOUT": "V3204.1",
+          "TESTINOUT1": "V3204.2",
+          "TESTOUT": "V3205.0",
+          "TESTOUT1": "V3205.1"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 0,
+      "cell_types": [
+        0,
+        1,
+        20,
+        21,
+        1001
+      ],
+      "parallel": true,
+      "title": "调用SBR_0（EN串联加三路并联，TESTIN串联两个触点）",
+      "network": 12
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "3d06fc21ab74291fe529189acdedd893e9a48f1620cbdefb414108f883b4a412",
+  "main_temps": [
+    {
+      "name": "T_BOOL",
+      "type": "BOOL",
+      "address": "L0.0",
+      "comment": "位"
+    },
+    {
+      "name": "T_BYTE",
+      "type": "BYTE",
+      "address": "LB1"
+    },
+    {
+      "name": "T_WORD",
+      "type": "WORD",
+      "address": "LW2"
+    },
+    {
+      "name": "T_INT",
+      "type": "INT",
+      "address": "LW4",
+      "comment": "整数"
+    },
+    {
+      "name": "T_DWORD",
+      "type": "DWORD",
+      "address": "LD6"
+    },
+    {
+      "name": "T_DINT",
+      "type": "DINT",
+      "address": "LD10"
+    },
+    {
+      "name": "T_REAL",
+      "type": "REAL",
+      "address": "LD14",
+      "comment": "实数"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

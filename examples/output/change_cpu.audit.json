@@ -1,0 +1,51 @@
+{
+  "output": "change_cpu.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "4fbe9ac059f132c217d1fe5a802474fbc672a721b7019c356c1806ad32b4d6a1",
+  "hardware": {
+    "cpu_before": "SR60",
+    "cpu": "ST40",
+    "modules_before": [
+      "DE16",
+      "DE16",
+      "DR08",
+      null,
+      null,
+      null
+    ],
+    "modules": [
+      "DE16",
+      "DR08",
+      "AE04",
+      "AQ04",
+      null,
+      null
+    ],
+    "modules_kept": [
+      "EM0 DE16"
+    ],
+    "io_symbols": 72,
+    "io_symbols_renamed_kept": [],
+    "io_symbols_dropped": [],
+    "missing_addresses": [],
+    "pn_project": false,
+    "pn_cpu_changed": false,
+    "cpu_changed": true,
+    "system_flag_inferred": false,
+    "notes": [
+      "CPU 的输入滤波等参数恢复为该型号默认值（来自样本），原设置未保留",
+      "新加模拟量模块为默认量程/滤波，需在 Micro/WIN 系统块里按实际设置",
+      "只检查了 I/Q 过程映像区（字节 0~31）的地址；AIW/AQW 地址未检查"
+    ]
+  },
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

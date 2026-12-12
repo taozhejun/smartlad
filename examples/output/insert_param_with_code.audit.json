@@ -1,0 +1,77 @@
+{
+  "output": "insert_param_with_code.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "a831ed66c2f2426187e28103d8db0b9d93d2d05e69b54bceff95dd8a14021509",
+  "sbr_params": [
+    {
+      "pou": "SBR_0",
+      "name": "test_新",
+      "dir": "IN",
+      "type": "BOOL",
+      "address": "L0.1",
+      "moved": [
+        "test3"
+      ],
+      "code_untouched": true
+    },
+    {
+      "pou": "SBR_0",
+      "name": "OU新",
+      "dir": "OUT",
+      "type": "BOOL",
+      "address": "L30.0",
+      "moved": [
+        "OU4",
+        "OU6",
+        "OU7",
+        "OU8",
+        "OU5",
+        "temp1",
+        "temp2",
+        "temp3",
+        "temp4"
+      ],
+      "code_untouched": true
+    },
+    {
+      "pou": "SBR_0",
+      "name": "OU_W新",
+      "dir": "OUT",
+      "type": "WORD",
+      "address": "LW35",
+      "moved": [
+        "OU6",
+        "OU7",
+        "OU8",
+        "OU5",
+        "temp1",
+        "temp2",
+        "temp3",
+        "temp4"
+      ],
+      "code_untouched": true
+    }
+  ],
+  "calls_updated": [
+    {
+      "pou": "MAIN",
+      "network": 9,
+      "sbr": "SBR_0",
+      "added": {
+        "test_新": "CPU_输入0",
+        "OU新": "V200.0",
+        "OU_W新": "VW210"
+      }
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

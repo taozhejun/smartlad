@@ -1,0 +1,83 @@
+{
+  "source": "../output/new_symbol_table.smart",
+  "output": "../output/symbols_demo.smart",
+  "address_check": "error",
+  "symbol_edits": [
+    {
+      "name": "Spare_1",
+      "action": "delete"
+    },
+    {
+      "name": "Spare_2",
+      "action": "modify",
+      "rename": "Spare_B",
+      "comment": "改名示例"
+    },
+    {
+      "name": "Spare_3",
+      "action": "modify",
+      "address": "VW7320",
+      "comment": "改地址示例"
+    },
+    {
+      "name": "Spare_4",
+      "action": "modify",
+      "comment": "改注释示例：预留字 4"
+    }
+  ],
+  "symbols": [
+    {
+      "name": "DEMO_Start",
+      "address": "V7300.0",
+      "comment": "启动按钮",
+      "table": "test"
+    },
+    {
+      "name": "DEMO_Stop",
+      "address": "V7300.1",
+      "comment": "停止按钮",
+      "table": "test"
+    },
+    {
+      "name": "DEMO_Run",
+      "address": "V7301.0",
+      "comment": "运行（自锁）",
+      "table": "test"
+    },
+    {
+      "name": "DEMO_Speed",
+      "address": "VW7310",
+      "comment": "速度设定",
+      "table": "test"
+    },
+    {
+      "name": "DEMO_Total",
+      "address": "VD7312",
+      "comment": "累计值",
+      "table": "test"
+    }
+  ],
+  "instructions": [
+    {
+      "instruction": "COIL",
+      "enable": [
+        {
+          "or": [
+            "DEMO_Start",
+            "DEMO_Run"
+          ]
+        },
+        "!DEMO_Stop"
+      ],
+      "OUT": "DEMO_Run",
+      "comment": "用新符号写的启停自锁"
+    },
+    {
+      "instruction": "MOV_W",
+      "enable": "DEMO_Run",
+      "IN": 1500,
+      "OUT": "DEMO_Speed",
+      "comment": "运行时写速度设定"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source": "../../samples/sample30.smart",
+  "output": "../output/pn_transfer_area.smart",
+  "profinet": {
+    "transfer_address": 1160,
+    "transfer_length": 60
+  }
+}

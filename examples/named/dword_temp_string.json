@@ -1,0 +1,9 @@
+{
+  "source": "../output/dword_temp.smart",
+  "output": "../output/dword_temp_string.smart",
+  "address_check": "error",
+  "edit_networks": [
+    {"network": 9, "action": "replace", "title": "普通DWORD临时变量dw2接STRING输入",
+     "instruction": {"instruction": "CALL", "pou": "SBR_1", "enable": "V300.0", "bindings": {"STR1": "#dw2"}}}
+  ]
+}

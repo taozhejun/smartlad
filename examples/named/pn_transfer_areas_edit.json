@@ -1,0 +1,22 @@
+{
+  "source": "../../samples/sample30.smart",
+  "output": "../output/pn_transfer_areas_edit.smart",
+  "profinet": {
+    "transfer_areas": [
+      {
+        "area": "传送区01",
+        "name": "输入区A",
+        "length": 64
+      },
+      {
+        "area": "传送区02",
+        "length": 128
+      },
+      {
+        "type": "I",
+        "address": 1216,
+        "length": 32
+      }
+    ]
+  }
+}

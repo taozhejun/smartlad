@@ -1,0 +1,7 @@
+{
+  "source": "../../samples/sample30.smart",
+  "output": "../output/pn_change_cpu.smart",
+  "hardware": {
+    "cpu": "SR40"
+  }
+}

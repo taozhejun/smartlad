@@ -1,0 +1,23 @@
+{
+  "output": "dword_temp.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "7564f366d4509f36edcb96d7a6c1c9439e1cba005e248f2cb37d39052126f6a1",
+  "main_temps": [
+    {
+      "name": "dw2",
+      "type": "DWORD",
+      "address": "LD4",
+      "comment": "普通DWORD"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

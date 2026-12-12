@@ -1,0 +1,61 @@
+{
+  "output": "pn_change_ip.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "44e2b1010bd5aaea4b3561d99cd38d24e9629c02092a100079c5abb4aef481ab",
+  "profinet": {
+    "name_before": "plc200b2",
+    "name": "plc200b2",
+    "ip_before": "192.168.41.18",
+    "subnet_mask_before": "255.255.255.0",
+    "gateway_before": "192.168.41.100",
+    "ip": "192.168.2.50",
+    "subnet_mask": "255.255.255.0",
+    "gateway": "192.168.2.1",
+    "mask_changed": false,
+    "transfer_before": [
+      {
+        "name": "传送区01",
+        "type": "I",
+        "address": 1152,
+        "length": 40
+      },
+      {
+        "name": "传送区02",
+        "type": "Q",
+        "address": 1152,
+        "length": 40
+      }
+    ],
+    "transfer": [
+      {
+        "name": "传送区01",
+        "type": "I",
+        "address": 1152,
+        "length": 40
+      },
+      {
+        "name": "传送区02",
+        "type": "Q",
+        "address": 1152,
+        "length": 40
+      }
+    ],
+    "transfer_changed": false,
+    "transfer_areas_changed": false,
+    "missing_addresses": [],
+    "notes": [
+      "PN 控制器侧（如 S7-1200/1500 的 TIA 工程）里的设备名/IP 要改成一致",
+      "下载后 PLC 的 IP 会变；Micro/WIN 通信设置里要用新 IP 才能再连上"
+    ]
+  },
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

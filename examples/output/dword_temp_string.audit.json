@@ -1,0 +1,40 @@
+{
+  "output": "dword_temp_string.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": false,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "f2373abfbb2e03611647dc21de3ff9a569c115cc11bb192e05ac35623a5f0582",
+  "edited_networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_1",
+        "enable": "V300.0",
+        "bindings": {
+          "STR1": "#dw2"
+        }
+      },
+      "pou": "SBR_1",
+      "number": 1,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "network": 9,
+      "action": "replace",
+      "new_position": 9,
+      "title": "普通DWORD临时变量dw2接STRING输入"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

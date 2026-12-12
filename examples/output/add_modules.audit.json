@@ -1,0 +1,48 @@
+{
+  "output": "add_modules.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "8fa7988b6136df78f2b29ba83ed1b78e13aa9123fb9cf7cb0b4e6ba27442f93d",
+  "hardware": {
+    "cpu_before": "SR60",
+    "cpu": "SR60",
+    "modules_before": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "modules": [
+      "DE16",
+      "DE16",
+      "DR08",
+      "AE04",
+      "DT16",
+      null
+    ],
+    "modules_kept": [],
+    "io_symbols": 120,
+    "io_symbols_renamed_kept": [],
+    "io_symbols_dropped": [],
+    "missing_addresses": [],
+    "pn_project": false,
+    "pn_cpu_changed": false,
+    "cpu_changed": false,
+    "system_flag_inferred": false,
+    "notes": [
+      "新加模拟量模块为默认量程/滤波，需在 Micro/WIN 系统块里按实际设置",
+      "只检查了 I/Q 过程映像区（字节 0~31）的地址；AIW/AQW 地址未检查"
+    ]
+  },
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

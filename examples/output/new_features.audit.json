@@ -1,0 +1,626 @@
+{
+  "output": "new_features.smart",
+  "modules": [
+    {
+      "name": "并联泵",
+      "number": 1,
+      "bindings": {
+        "InWord": "VW7050",
+        "Count": "VW7054",
+        "OutWord": "VW7052"
+      },
+      "enable": [
+        {
+          "or": [
+            "V7004.0",
+            "V7004.1"
+          ]
+        }
+      ],
+      "opaque_bytes_preserved": true
+    }
+  ],
+  "networks": [
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          {
+            "or": [
+              "NX_Start",
+              "NX_Run"
+            ]
+          },
+          "!NX_Stop"
+        ],
+        "OUT": "NX_Run",
+        "comment": "并联：启停自锁"
+      },
+      "cell_types": [
+        20,
+        21,
+        27
+      ],
+      "parallel": true,
+      "comment": "并联：启停自锁",
+      "network": 28
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": [
+          "V7000.3",
+          {
+            "or": [
+              "V7000.4",
+              [
+                "V7000.5",
+                "!V7000.6"
+              ]
+            ]
+          }
+        ],
+        "IN": 5,
+        "OUT": "VW7010",
+        "comment": "并联在后、分支长短不一"
+      },
+      "cell_types": [
+        0,
+        1,
+        20,
+        21,
+        416
+      ],
+      "parallel": true,
+      "comment": "并联在后、分支长短不一",
+      "network": 29
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": [
+          "V7000.7",
+          {
+            "or": [
+              "V7002.0",
+              "V7002.1",
+              "V7002.2"
+            ]
+          },
+          "P"
+        ],
+        "OUT": "V7001.1",
+        "N": 1
+      },
+      "cell_types": [
+        0,
+        20,
+        25,
+        29
+      ],
+      "parallel": true,
+      "network": 30
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          {
+            "or": [
+              [
+                "V7002.3",
+                {
+                  "or": [
+                    "V7002.4",
+                    "V7002.5"
+                  ]
+                }
+              ],
+              "V7002.6"
+            ]
+          }
+        ],
+        "OUT": "V7001.2",
+        "title": "嵌套并联"
+      },
+      "cell_types": [
+        0,
+        1,
+        20,
+        27
+      ],
+      "parallel": true,
+      "title": "嵌套并联",
+      "network": 31
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          {
+            "or": [
+              [
+                "V7003.1",
+                "V7003.2"
+              ],
+              {
+                "or": [
+                  "V7003.3",
+                  "V7003.4"
+                ]
+              }
+            ]
+          }
+        ],
+        "OUT": "V7001.5"
+      },
+      "cell_types": [
+        1,
+        20,
+        27
+      ],
+      "parallel": true,
+      "network": 32
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          "V7003.5",
+          "N"
+        ],
+        "OUT": "V7001.3",
+        "comment": "下降沿"
+      },
+      "cell_types": [
+        20,
+        26,
+        27
+      ],
+      "parallel": false,
+      "comment": "下降沿",
+      "network": 33
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          "V7003.6",
+          "NOT"
+        ],
+        "OUT": "V7001.4",
+        "comment": "取反"
+      },
+      "cell_types": [
+        20,
+        24,
+        27
+      ],
+      "parallel": false,
+      "comment": "取反",
+      "network": 34
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VB7005 == 3",
+        "OUT": "V7006.0"
+      },
+      "cell_types": [
+        27,
+        170
+      ],
+      "parallel": false,
+      "network": 35
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VB7005 <> 3",
+        "OUT": "V7006.1"
+      },
+      "cell_types": [
+        27,
+        171
+      ],
+      "parallel": false,
+      "network": 36
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VB7005 <= VB7007",
+        "OUT": "V7006.2"
+      },
+      "cell_types": [
+        27,
+        173
+      ],
+      "parallel": false,
+      "network": 37
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VD7020 >= 70000",
+        "OUT": "V7006.3"
+      },
+      "cell_types": [
+        27,
+        184
+      ],
+      "parallel": false,
+      "network": 38
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VD7020 <> VD7024",
+        "OUT": "V7006.4"
+      },
+      "cell_types": [
+        27,
+        183
+      ],
+      "parallel": false,
+      "network": 39
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VD7030 > 1.5",
+        "OUT": "V7006.5"
+      },
+      "cell_types": [
+        27,
+        192
+      ],
+      "parallel": false,
+      "network": 40
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VD7030 <R VD7034",
+        "OUT": "V7006.6"
+      },
+      "cell_types": [
+        27,
+        193
+      ],
+      "parallel": false,
+      "network": 41
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VW7040 > VW7042",
+        "OUT": "V7006.7"
+      },
+      "cell_types": [
+        27,
+        180
+      ],
+      "parallel": false,
+      "network": 42
+    },
+    {
+      "instruction": "INC_DW",
+      "parameters": {
+        "instruction": "INC_DW",
+        "enable": "SM0.0",
+        "IN": "VD7100",
+        "OUT": "VD7104"
+      },
+      "cell_types": [
+        0,
+        20,
+        357
+      ],
+      "parallel": false,
+      "network": 43
+    },
+    {
+      "instruction": "DEC_W",
+      "parameters": {
+        "instruction": "DEC_W",
+        "enable": "SM0.0",
+        "IN": "VW7108",
+        "OUT": "VW7110"
+      },
+      "cell_types": [
+        0,
+        20,
+        359
+      ],
+      "parallel": false,
+      "network": 44
+    },
+    {
+      "instruction": "DEC_DW",
+      "parameters": {
+        "instruction": "DEC_DW",
+        "enable": "SM0.0",
+        "IN": "VD7112",
+        "OUT": "VD7116"
+      },
+      "cell_types": [
+        0,
+        20,
+        360
+      ],
+      "parallel": false,
+      "network": 45
+    },
+    {
+      "instruction": "INV_W",
+      "parameters": {
+        "instruction": "INV_W",
+        "enable": "SM0.0",
+        "IN": "VW7120",
+        "OUT": "VW7122"
+      },
+      "cell_types": [
+        0,
+        20,
+        381
+      ],
+      "parallel": false,
+      "network": 46
+    },
+    {
+      "instruction": "MUL",
+      "parameters": {
+        "instruction": "MUL",
+        "enable": "SM0.0",
+        "IN1": 300,
+        "IN2": "VW7124",
+        "OUT": "VD7126"
+      },
+      "cell_types": [
+        0,
+        20,
+        349
+      ],
+      "parallel": false,
+      "network": 47
+    },
+    {
+      "instruction": "DIV",
+      "parameters": {
+        "instruction": "DIV",
+        "enable": "SM0.0",
+        "IN1": 1000,
+        "IN2": "VW7124",
+        "OUT": "VD7130"
+      },
+      "cell_types": [
+        0,
+        20,
+        352
+      ],
+      "parallel": false,
+      "network": 48
+    },
+    {
+      "instruction": "WAND_W",
+      "parameters": {
+        "instruction": "WAND_W",
+        "enable": "SM0.0",
+        "IN1": "VW7134",
+        "IN2": "VW7136",
+        "OUT": "VW7138"
+      },
+      "cell_types": [
+        0,
+        20,
+        384
+      ],
+      "parallel": false,
+      "network": 49
+    },
+    {
+      "instruction": "WOR_W",
+      "parameters": {
+        "instruction": "WOR_W",
+        "enable": "SM0.0",
+        "IN1": "VW7134",
+        "IN2": "VW7136",
+        "OUT": "VW7140"
+      },
+      "cell_types": [
+        0,
+        20,
+        387
+      ],
+      "parallel": false,
+      "network": 50
+    },
+    {
+      "instruction": "WXOR_W",
+      "parameters": {
+        "instruction": "WXOR_W",
+        "enable": "SM0.0",
+        "IN1": "VW7134",
+        "IN2": "VW7136",
+        "OUT": "VW7142"
+      },
+      "cell_types": [
+        0,
+        20,
+        390
+      ],
+      "parallel": false,
+      "network": 51
+    },
+    {
+      "instruction": "WAND_DW",
+      "parameters": {
+        "instruction": "WAND_DW",
+        "enable": "SM0.0",
+        "IN1": "VD7144",
+        "IN2": "VD7148",
+        "OUT": "VD7152"
+      },
+      "cell_types": [
+        0,
+        20,
+        385
+      ],
+      "parallel": false,
+      "network": 52
+    },
+    {
+      "instruction": "WOR_DW",
+      "parameters": {
+        "instruction": "WOR_DW",
+        "enable": "SM0.0",
+        "IN1": "VD7144",
+        "IN2": "VD7148",
+        "OUT": "VD7156"
+      },
+      "cell_types": [
+        0,
+        20,
+        388
+      ],
+      "parallel": false,
+      "network": 53
+    },
+    {
+      "instruction": "WXOR_DW",
+      "parameters": {
+        "instruction": "WXOR_DW",
+        "enable": "SM0.0",
+        "IN1": "VD7144",
+        "IN2": "VD7148",
+        "OUT": "VD7160"
+      },
+      "cell_types": [
+        0,
+        20,
+        391
+      ],
+      "parallel": false,
+      "network": 54
+    },
+    {
+      "instruction": "TON",
+      "parameters": {
+        "instruction": "TON",
+        "enable": "V7003.7",
+        "T": "T120",
+        "PT": 20
+      },
+      "cell_types": [
+        20,
+        500
+      ],
+      "parallel": false,
+      "time_base_ms": 100,
+      "network": 55
+    },
+    {
+      "instruction": "TONR",
+      "parameters": {
+        "instruction": "TONR",
+        "enable": "V7003.7",
+        "T": "T20",
+        "PT": 30
+      },
+      "cell_types": [
+        20,
+        501
+      ],
+      "parallel": false,
+      "time_base_ms": 100,
+      "network": 56
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": false,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "96bb0b641cbe55f0f2160eb90e3ee727baec130e27b0b55b3ec37b93951591c4",
+  "symbols_added": [
+    {
+      "name": "NX_Start",
+      "address": "V7000.0",
+      "table": "表格 1",
+      "row": 0,
+      "filled_blank_row": true
+    },
+    {
+      "name": "NX_Stop",
+      "address": "V7000.2",
+      "table": "表格 1",
+      "row": 1,
+      "filled_blank_row": true
+    },
+    {
+      "name": "NX_Run",
+      "address": "V7001.0",
+      "table": "表格 1",
+      "row": 2,
+      "filled_blank_row": true
+    }
+  ],
+  "edited_networks": [
+    {
+      "network": 1,
+      "action": "comment",
+      "comment": "改注释示例：MAIN 第1段"
+    },
+    {
+      "network": 1,
+      "action": "comment",
+      "pou": "SBR_0",
+      "comment": "改注释示例：子程序第1段"
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": 21,
+        "OUT": "VW7070"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 2,
+      "action": "replace",
+      "new_position": 2,
+      "pou": "SBR_0",
+      "comment": "子程序替换示例"
+    },
+    {
+      "network": 10,
+      "action": "delete",
+      "pou": "SBR_0"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

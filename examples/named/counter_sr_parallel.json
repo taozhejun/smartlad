@@ -1,0 +1,15 @@
+{
+  "source": "../../samples/sample32n_counter_sr_before.smart",
+  "output": "../output/counter_sr_parallel.smart",
+  "address_check": "error",
+  "instructions": [
+    {"instruction": "CTU", "title": "CTU：CU并联（同样本32o）", "C": "C10", "PV": 10, "CU": {"or": ["V400.0", "V400.1"]}, "R": "V400.2"},
+    {"instruction": "SR", "title": "SR：S1并联（同样本32o）", "S1": {"or": ["V400.3", "V400.4"]}, "R": "V400.5", "OUT": "V401.0"},
+    {"instruction": "CTD", "title": "CTD：CD并联（同样本32o）", "C": "C11", "PV": 10, "CD": {"or": ["V400.0", "V400.1"]}, "LD": "V400.2"},
+    {"instruction": "RS", "title": "RS：S并联（同样本32o）", "S": {"or": ["V400.3", "V400.4"]}, "R1": "V400.5", "OUT": "V401.1"},
+    {"instruction": "CTU", "title": "CTU：R并联，CU串联", "C": "C12", "PV": 5, "CU": ["V402.0", "!V402.1"], "R": {"or": ["V402.2", "V402.3"]}},
+    {"instruction": "SR", "title": "SR：S1三路并联、R并联", "S1": {"or": ["V402.4", "V402.5", ["V402.6", "V402.7"]]}, "R": {"or": ["V403.0", "V403.1"]}, "OUT": "V404.0"},
+    {"instruction": "CTUD", "title": "CTUD：CD并联", "C": "C13", "PV": 20, "CU": "V403.2", "CD": {"or": ["V403.3", "V403.4"]}, "R": "V403.5"},
+    {"instruction": "CTU", "title": "CTU：不写enable、输入都是单触点", "C": "C14", "PV": 3, "CU": "V403.6", "R": "V403.7"}
+  ]
+}

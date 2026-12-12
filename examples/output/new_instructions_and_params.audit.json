@@ -1,0 +1,224 @@
+{
+  "output": "new_instructions_and_params.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "I_DI",
+      "parameters": {
+        "instruction": "I_DI",
+        "enable": "V3000.0",
+        "IN": "VW3010",
+        "OUT": "VD3020",
+        "comment": "整数转双整数"
+      },
+      "cell_types": [
+        0,
+        20,
+        272
+      ],
+      "parallel": false,
+      "comment": "整数转双整数",
+      "network": 11
+    },
+    {
+      "instruction": "DI_R",
+      "parameters": {
+        "instruction": "DI_R",
+        "enable": "V3000.0",
+        "IN": "VD3020",
+        "OUT": "VD3024",
+        "comment": "双整数转实数"
+      },
+      "cell_types": [
+        0,
+        20,
+        274
+      ],
+      "parallel": false,
+      "comment": "双整数转实数",
+      "network": 12
+    },
+    {
+      "instruction": "ROUND",
+      "parameters": {
+        "instruction": "ROUND",
+        "enable": "V3000.0",
+        "IN": "VD3030",
+        "OUT": "VD3034",
+        "comment": "四舍五入取整"
+      },
+      "cell_types": [
+        0,
+        20,
+        277
+      ],
+      "parallel": false,
+      "comment": "四舍五入取整",
+      "network": 13
+    },
+    {
+      "instruction": "TRUNC",
+      "parameters": {
+        "instruction": "TRUNC",
+        "enable": "V3000.0",
+        "IN": "VD3030",
+        "OUT": "VD3050",
+        "comment": "截断取整"
+      },
+      "cell_types": [
+        0,
+        20,
+        278
+      ],
+      "parallel": false,
+      "comment": "截断取整",
+      "network": 14
+    },
+    {
+      "instruction": "SHL_W",
+      "parameters": {
+        "instruction": "SHL_W",
+        "enable": "V3000.0",
+        "IN": "VW3040",
+        "N": 3,
+        "OUT": "VW3042",
+        "comment": "字左移3位"
+      },
+      "cell_types": [
+        0,
+        20,
+        471
+      ],
+      "parallel": false,
+      "comment": "字左移3位",
+      "network": 15
+    },
+    {
+      "instruction": "SHR_W",
+      "parameters": {
+        "instruction": "SHR_W",
+        "enable": "V3000.0",
+        "IN": "VW3040",
+        "N": "VB3044",
+        "OUT": "VW3046",
+        "comment": "字右移，位数取自VB3044"
+      },
+      "cell_types": [
+        0,
+        20,
+        474
+      ],
+      "parallel": false,
+      "comment": "字右移，位数取自VB3044",
+      "network": 16
+    },
+    {
+      "instruction": "SR",
+      "parameters": {
+        "instruction": "SR",
+        "S1": "V3001.0",
+        "R": [
+          "V3001.1",
+          "V3001.2"
+        ],
+        "OUT": "V3002.0",
+        "comment": "置位优先触发器"
+      },
+      "cell_types": [
+        0,
+        1,
+        20,
+        140
+      ],
+      "parallel": false,
+      "box_parallel_input": false,
+      "counter_no_enable": false,
+      "comment": "置位优先触发器",
+      "network": 17
+    },
+    {
+      "instruction": "RS",
+      "parameters": {
+        "instruction": "RS",
+        "S": [
+          "V3001.3",
+          "V3001.4"
+        ],
+        "R1": "V3001.5",
+        "OUT": "V3002.1",
+        "comment": "复位优先触发器"
+      },
+      "cell_types": [
+        0,
+        1,
+        20,
+        141
+      ],
+      "parallel": false,
+      "box_parallel_input": false,
+      "counter_no_enable": false,
+      "comment": "复位优先触发器",
+      "network": 18
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "53d54ee580007f6d50375d3487cac34cce63e512db53b22342f56b07f4d0f815",
+  "sbr_params": [
+    {
+      "pou": "SBR_0",
+      "name": "P_IN1",
+      "dir": "IN",
+      "type": "BOOL",
+      "address": "L0.1",
+      "moved": [
+        "TESTINOUT",
+        "TESTOUT"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_INW",
+      "dir": "IN",
+      "type": "WORD",
+      "address": "LW1",
+      "moved": [
+        "TESTINOUT",
+        "TESTOUT"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_INOUT1",
+      "dir": "IN_OUT",
+      "type": "BOOL",
+      "address": "L3.1",
+      "moved": [
+        "TESTOUT"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_OUT1",
+      "dir": "OUT",
+      "type": "BOOL",
+      "address": "L3.3",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_OUTW",
+      "dir": "OUT",
+      "type": "WORD",
+      "address": "LW4",
+      "moved": []
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

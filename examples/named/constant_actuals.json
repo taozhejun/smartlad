@@ -1,0 +1,14 @@
+{
+  "source": "../output/param_types_and_calls.smart",
+  "output": "../output/constant_actuals.smart",
+  "instructions": [
+    {"instruction": "CALL", "pou": "SBR_0", "enable": "V3500.0", "title": "BYTE/WORD/DWORD常数（与官方MBUS写法相同）",
+     "bindings": {"P_BYTE": 2, "P_WORD": 1000, "P_INT": 25, "P_DWORD": 9600, "P_DINT": 100000, "P_REAL": 1.5, "P_STR": "#T_STR",
+                  "TESTIN": "V3500.1", "TESTIN1": "V3501.0", "TESTINOUT": "V3501.1", "TESTINOUT1": "V3501.2", "P_IOB": "VB3510", "P_IOW": "VW3512",
+                  "TESTOUT": "V3502.0", "TESTOUT1": "V3502.1", "P_OB": "VB3514", "P_OW": "VW3516"}},
+    {"instruction": "CALL", "pou": "SBR_0", "enable": "V3500.2", "title": "边界常数（DWORD大于65535未有样本）",
+     "bindings": {"P_BYTE": 1, "P_WORD": 65535, "P_INT": -1, "P_DWORD": 100000, "P_DINT": -100000, "P_REAL": -0.5, "P_STR": "#T_STR",
+                  "TESTIN": "V3500.3", "TESTIN1": "V3503.0", "TESTINOUT": "V3503.1", "TESTINOUT1": "V3503.2", "P_IOB": "VB3520", "P_IOW": "VW3522",
+                  "TESTOUT": "V3504.0", "TESTOUT1": "V3504.1", "P_OB": "VB3524", "P_OW": "VW3526"}}
+  ]
+}

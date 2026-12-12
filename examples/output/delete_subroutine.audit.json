@@ -1,0 +1,25 @@
+{
+  "output": "delete_subroutine.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "ddf769436119ef851772e2f37d4b0635064d3b4d13b1589a621ff5a2facfd4f2",
+  "deleted_pous": [
+    {
+      "name": "SBR_1",
+      "number": 1,
+      "networks": 10,
+      "last_block": true,
+      "highest_number": true,
+      "gap": false
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

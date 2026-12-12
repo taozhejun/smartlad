@@ -1,0 +1,69 @@
+{
+  "output": "module_base.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_0",
+        "enable": "V0.0",
+        "title": "调用模块 SBR_0",
+        "bindings": {
+          "InWord": "VW100",
+          "Count": "VW102",
+          "OutWord": "VW104"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 0,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "title": "调用模块 SBR_0",
+      "network": 26
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "a925cef864eedaad04d78f281ac3407dc7520b21ceed23f7af76137de38c233e",
+  "sbr_params": [
+    {
+      "pou": "SBR_0",
+      "name": "InWord",
+      "dir": "IN",
+      "type": "WORD",
+      "address": "LW0",
+      "moved": [],
+      "comment": "输入值"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "Count",
+      "dir": "IN_OUT",
+      "type": "WORD",
+      "address": "LW2",
+      "moved": [],
+      "comment": "累计次数"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "OutWord",
+      "dir": "OUT",
+      "type": "WORD",
+      "address": "LW4",
+      "moved": [],
+      "comment": "输出值"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

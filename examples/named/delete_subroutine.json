@@ -1,0 +1,8 @@
+{
+  "source": "../../samples/sample33r_delete_sbr_before.smart",
+  "output": "../output/delete_subroutine.smart",
+  "address_check": "error",
+  "delete_pous": [
+    "SBR_1"
+  ]
+}

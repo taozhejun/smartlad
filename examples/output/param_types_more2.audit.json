@@ -1,0 +1,158 @@
+{
+  "output": "param_types_more2.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_0",
+        "enable": "V3400.0",
+        "title": "OUT INT/DWORD绑V区，OUT比左侧参数多",
+        "bindings": {
+          "TESTIN": "V3400.1",
+          "TESTIN1": "V3401.0",
+          "TESTINOUT": "V3401.1",
+          "TESTINOUT1": "V3401.2",
+          "TESTOUT": "V3401.3",
+          "TESTOUT1": "V3401.4",
+          "OUT_INT": "VW3410",
+          "OUT_DW": "VD3412",
+          "OUT_DW2": "VD3416"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 0,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "title": "OUT INT/DWORD绑V区，OUT比左侧参数多",
+      "network": 11
+    },
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_0",
+        "enable": {
+          "or": [
+            "V3400.2",
+            "V3400.3"
+          ]
+        },
+        "title": "OUT INT/DWORD绑临时变量",
+        "bindings": {
+          "TESTIN": {
+            "or": [
+              "V3400.4",
+              "V3400.5"
+            ]
+          },
+          "TESTIN1": "V3402.0",
+          "TESTINOUT": "V3402.1",
+          "TESTINOUT1": "V3402.2",
+          "TESTOUT": "V3402.3",
+          "TESTOUT1": "V3402.4",
+          "OUT_INT": "#T_INT",
+          "OUT_DW": "#T_DW",
+          "OUT_DW2": "VD3420"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 0,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": true,
+      "title": "OUT INT/DWORD绑临时变量",
+      "network": 12
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "5f978c86d8b66ba5a34ee9abd76ffb03e9d35bb2b17be3803be91f1d4680d9f3",
+  "sbr_params": [
+    {
+      "pou": "SBR_0",
+      "name": "OUT_INT",
+      "dir": "OUT",
+      "type": "INT",
+      "address": "LW1",
+      "moved": [],
+      "comment": "整数输出"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "OUT_DW",
+      "dir": "OUT",
+      "type": "DWORD",
+      "address": "LD3",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "OUT_DW2",
+      "dir": "OUT",
+      "type": "DWORD",
+      "address": "LD7",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "TMP_B",
+      "dir": "TEMP",
+      "type": "BYTE",
+      "address": "LB11",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "TMP_W",
+      "dir": "TEMP",
+      "type": "WORD",
+      "address": "LW12",
+      "moved": [],
+      "comment": "字临时"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "TMP_DI",
+      "dir": "TEMP",
+      "type": "DINT",
+      "address": "LD14",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "TMP_R",
+      "dir": "TEMP",
+      "type": "REAL",
+      "address": "LD18",
+      "moved": []
+    }
+  ],
+  "main_temps": [
+    {
+      "name": "T_INT",
+      "type": "INT",
+      "address": "LW0"
+    },
+    {
+      "name": "T_DW",
+      "type": "DWORD",
+      "address": "LD2"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

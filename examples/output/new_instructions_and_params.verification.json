@@ -1,0 +1,28 @@
+{
+  "project": "new_instructions_and_params.smart（编译时文件名 A1_NAMED_INSTR_PARAM_V1.smart）",
+  "config": "new_instructions_and_params.json",
+  "source": "samples/sample30.smart（用户在 Micro/WIN 做的全指令样本 + SBR_0 带 IN/IN_OUT/OUT 参数）",
+  "official_compile_verified": true,
+  "plc_runtime_verified": false,
+  "official_compile_result": "用户确认 Micro/WIN 编译通过（2026-10-30）",
+  "verified_scope": {
+    "instructions": [
+      "I_DI",
+      "DI_R",
+      "ROUND",
+      "TRUNC",
+      "SHL_W",
+      "SHR_W",
+      "SR",
+      "RS"
+    ],
+    "features": [
+      "sbr_params：SBR_0 新增 P_IN1（IN BOOL L0.1）、P_INW（IN INT LW1）、P_INOUT1（IN_OUT BOOL L3.1）、P_OUT1（OUT BOOL L3.3）、P_OUTW（OUT INT LW4）",
+      "已有参数 TESTINOUT、TESTOUT 的 L 地址被重排到 L3.0、L3.2"
+    ]
+  },
+  "tests": [
+    "tests/test_public.py（样本31 参数表逐字节复现、8 指令模拟；本例重新生成后与 examples/output 逐字节一致）"
+  ],
+  "note": "编译后用户在 Micro/WIN 里保存过 .smart，文件已不是工具原输出（原输出 sha256 见 .audit.json）。对比：SBR_0 参数表逐字节未变；Micro/WIN 只在 6 个单输入框前补了导线单元、给 SR/RS 网络头补了信息、整理了样本原有的一个空网络。 2026-11-02：公开版的 sample30 去掉了客户工程留下的图表条目和工程名（等长替换，原件在 private/samples_original）。已核对：用原 sample30 生成再做同样替换，与用新 sample30 生成的结果逐字节相同（35 个例子全部如此），所以这次编译的结论同样适用于本例。"
+}

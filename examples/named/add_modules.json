@@ -1,0 +1,13 @@
+{
+  "source": "../../samples/hw_B_SR60.smart",
+  "output": "../output/add_modules.smart",
+  "hardware": {
+    "modules": [
+      "DE16",
+      "DE16",
+      "DR08",
+      "AE04",
+      "DT16"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "output": "nested_subroutine_call.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": false,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "3e83ad5e8971b19c053207346b660a261c1878446f0f416489d1766a3bfedf22",
+  "edited_networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_1",
+        "enable": "V300.0",
+        "bindings": {
+          "IO1": "#test3"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 1,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "network": 4,
+      "action": "replace",
+      "new_position": 4,
+      "title": "调用SBR_1，IO1接本子程序参数test3"
+    },
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_1",
+        "enable": {
+          "or": [
+            "V300.1",
+            "V300.2"
+          ]
+        },
+        "bindings": {
+          "IO1": "V300.3"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 1,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": true,
+      "network": 5,
+      "action": "replace",
+      "new_position": 5,
+      "title": "调用SBR_1，EN并联，IO1接全局地址"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

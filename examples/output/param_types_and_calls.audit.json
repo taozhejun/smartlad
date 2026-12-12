@@ -1,0 +1,277 @@
+{
+  "output": "param_types_and_calls.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_0",
+        "enable": "V3100.0",
+        "title": "调用SBR_0（地址）",
+        "bindings": {
+          "P_BYTE": "VB3110",
+          "P_WORD": "VW3112",
+          "P_INT": "VW3114",
+          "P_DWORD": "VD3116",
+          "P_DINT": "VD3120",
+          "P_REAL": "VD3124",
+          "P_STR": "#T_STR",
+          "TESTIN": "V3100.1",
+          "TESTIN1": "V3101.0",
+          "TESTINOUT": "V3101.1",
+          "TESTINOUT1": "V3101.2",
+          "P_IOB": "VB3130",
+          "P_IOW": "VW3132",
+          "TESTOUT": "V3102.0",
+          "TESTOUT1": "V3102.1",
+          "P_OB": "VB3134",
+          "P_OW": "VW3136"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 0,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "title": "调用SBR_0（地址）",
+      "network": 11
+    },
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_0",
+        "enable": {
+          "or": [
+            "V3100.2",
+            "V3100.3"
+          ]
+        },
+        "title": "调用SBR_0（常数、并联条件）",
+        "bindings": {
+          "P_BYTE": "VB3140",
+          "P_WORD": "VW3142",
+          "P_INT": -123,
+          "P_DWORD": "VD3144",
+          "P_DINT": 100000,
+          "P_REAL": 2.5,
+          "P_STR": "#T_STR",
+          "TESTIN": "V3100.4",
+          "TESTIN1": "V3103.0",
+          "TESTINOUT": "V3103.1",
+          "TESTINOUT1": "V3103.2",
+          "P_IOB": "VB3150",
+          "P_IOW": "VW3152",
+          "TESTOUT": "V3104.0",
+          "TESTOUT1": "V3104.1",
+          "P_OB": "VB3154",
+          "P_OW": "VW3156"
+        }
+      },
+      "pou": "SBR_0",
+      "number": 0,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": true,
+      "title": "调用SBR_0（常数、并联条件）",
+      "network": 12
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "ff0b6fe95d8adc9a56c14e989ad6e428ef5234fd0aa3315044bbee33b0de935c",
+  "sbr_params": [
+    {
+      "pou": "SBR_0",
+      "name": "P_BYTE",
+      "dir": "IN",
+      "type": "BYTE",
+      "address": "LB0",
+      "moved": [
+        "TESTIN",
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1",
+        "TESTOUT",
+        "TESTOUT1"
+      ],
+      "comment": "字节输入"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_WORD",
+      "dir": "IN",
+      "type": "WORD",
+      "address": "LW1",
+      "moved": [
+        "TESTIN",
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1",
+        "TESTOUT",
+        "TESTOUT1"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_INT",
+      "dir": "IN",
+      "type": "INT",
+      "address": "LW3",
+      "moved": [
+        "TESTIN",
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1",
+        "TESTOUT",
+        "TESTOUT1"
+      ],
+      "comment": "整数输入"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_DWORD",
+      "dir": "IN",
+      "type": "DWORD",
+      "address": "LD5",
+      "moved": [
+        "TESTIN",
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1",
+        "TESTOUT",
+        "TESTOUT1"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_DINT",
+      "dir": "IN",
+      "type": "DINT",
+      "address": "LD9",
+      "moved": [
+        "TESTIN",
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1",
+        "TESTOUT",
+        "TESTOUT1"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_REAL",
+      "dir": "IN",
+      "type": "REAL",
+      "address": "LD13",
+      "moved": [
+        "TESTIN",
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1",
+        "TESTOUT",
+        "TESTOUT1"
+      ],
+      "comment": "real input"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_STR",
+      "dir": "IN",
+      "type": "STRING",
+      "address": "LD17",
+      "moved": [
+        "TESTIN",
+        "TESTIN1",
+        "TESTINOUT",
+        "TESTINOUT1",
+        "TESTOUT",
+        "TESTOUT1"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_IOB",
+      "dir": "IN_OUT",
+      "type": "BYTE",
+      "address": "LB22",
+      "moved": [
+        "TESTOUT",
+        "TESTOUT1"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_IOW",
+      "dir": "IN_OUT",
+      "type": "WORD",
+      "address": "LW23",
+      "moved": [
+        "TESTOUT",
+        "TESTOUT1"
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_OB",
+      "dir": "OUT",
+      "type": "BYTE",
+      "address": "LB26",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "P_OW",
+      "dir": "OUT",
+      "type": "WORD",
+      "address": "LW27",
+      "moved": [],
+      "comment": "字输出"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "T_BOOL",
+      "dir": "TEMP",
+      "type": "BOOL",
+      "address": "L29.0",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "T_INT",
+      "dir": "TEMP",
+      "type": "INT",
+      "address": "LW30",
+      "moved": []
+    },
+    {
+      "pou": "SBR_0",
+      "name": "T_DW",
+      "dir": "TEMP",
+      "type": "DWORD",
+      "address": "LD32",
+      "moved": []
+    }
+  ],
+  "main_temps": [
+    {
+      "name": "T_STR",
+      "type": "DWORD",
+      "address": "LD0"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

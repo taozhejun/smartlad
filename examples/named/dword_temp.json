@@ -1,0 +1,6 @@
+{
+  "source": "../../samples/sample32l_dword_temp_unbound.smart",
+  "output": "../output/dword_temp.smart",
+  "address_check": "error",
+  "main_temps": [{"name": "dw2", "type": "DWORD", "comment": "普通DWORD"}]
+}

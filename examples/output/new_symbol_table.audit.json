@@ -1,0 +1,173 @@
+{
+  "output": "new_symbol_table.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          {
+            "or": [
+              "M1_Start",
+              "M1_Run"
+            ]
+          },
+          "!M1_Stop",
+          "!M1_Fault"
+        ],
+        "OUT": "M1_Run",
+        "comment": "新表符号：电机1 启停"
+      },
+      "cell_types": [
+        20,
+        21,
+        27
+      ],
+      "parallel": true,
+      "comment": "新表符号：电机1 启停",
+      "network": 26
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "M1_Run",
+        "IN": 1200,
+        "OUT": "M1_Speed"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 27
+    },
+    {
+      "instruction": "ADD_I",
+      "parameters": {
+        "instruction": "ADD_I",
+        "enable": "SM0.0",
+        "IN1": 1,
+        "IN2": "test1",
+        "OUT": "test2"
+      },
+      "cell_types": [
+        0,
+        20,
+        345
+      ],
+      "parallel": false,
+      "network": 28
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "200d8be980c766030ba72618aac576082e14c9258f2d7802ff71b9b8e5a2d11c",
+  "symbol_tables": [
+    {
+      "name": "test",
+      "number": 2,
+      "blank_rows": 5
+    },
+    {
+      "name": "电机控制",
+      "number": 3,
+      "blank_rows": 5
+    }
+  ],
+  "symbols_added": [
+    {
+      "name": "test1",
+      "address": "VW7878",
+      "table": "test",
+      "row": 0,
+      "filled_blank_row": true
+    },
+    {
+      "name": "test2",
+      "address": "VW7880",
+      "table": "test",
+      "row": 1,
+      "filled_blank_row": true
+    },
+    {
+      "name": "M1_Start",
+      "address": "V7400.0",
+      "table": "电机控制",
+      "row": 0,
+      "filled_blank_row": true
+    },
+    {
+      "name": "M1_Stop",
+      "address": "V7400.1",
+      "table": "电机控制",
+      "row": 1,
+      "filled_blank_row": true
+    },
+    {
+      "name": "M1_Run",
+      "address": "V7401.0",
+      "table": "电机控制",
+      "row": 2,
+      "filled_blank_row": true
+    },
+    {
+      "name": "M1_Speed",
+      "address": "VW7402",
+      "table": "电机控制",
+      "row": 3,
+      "filled_blank_row": true
+    },
+    {
+      "name": "M1_Total",
+      "address": "VD7404",
+      "table": "电机控制",
+      "row": 4,
+      "filled_blank_row": true
+    },
+    {
+      "name": "M1_Fault",
+      "address": "V7401.1",
+      "table": "电机控制",
+      "row": 5,
+      "filled_blank_row": false
+    },
+    {
+      "name": "Spare_1",
+      "address": "VW7882",
+      "table": "test",
+      "row": 2,
+      "filled_blank_row": true
+    },
+    {
+      "name": "Spare_2",
+      "address": "VW7884",
+      "table": "test",
+      "row": 3,
+      "filled_blank_row": true
+    },
+    {
+      "name": "Spare_3",
+      "address": "VW7886",
+      "table": "test",
+      "row": 4,
+      "filled_blank_row": true
+    },
+    {
+      "name": "Spare_4",
+      "address": "VW7888",
+      "table": "test",
+      "row": 5,
+      "filled_blank_row": false
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

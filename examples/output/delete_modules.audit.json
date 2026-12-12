@@ -1,0 +1,50 @@
+{
+  "output": "delete_modules.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "13814b78fd5455a648661706fe794aa884d539460d8109628bd67dfafeab6183",
+  "hardware": {
+    "cpu_before": "SR60",
+    "cpu": "SR60",
+    "modules_before": [
+      "DE16",
+      "DE16",
+      "DR08",
+      null,
+      null,
+      null
+    ],
+    "modules": [
+      "DE16",
+      "DE16",
+      null,
+      null,
+      null,
+      null
+    ],
+    "modules_kept": [
+      "EM0 DE16",
+      "EM1 DE16"
+    ],
+    "io_symbols": 92,
+    "io_symbols_renamed_kept": [],
+    "io_symbols_dropped": [],
+    "missing_addresses": [],
+    "pn_project": false,
+    "pn_cpu_changed": false,
+    "cpu_changed": false,
+    "system_flag_inferred": false,
+    "notes": [
+      "只检查了 I/Q 过程映像区（字节 0~31）的地址；AIW/AQW 地址未检查"
+    ]
+  },
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

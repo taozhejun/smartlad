@@ -1,0 +1,21 @@
+{
+  "source": "../../samples/sample30.smart",
+  "output": "../output/new_instructions_and_params.smart",
+  "sbr_params": [
+    {"pou": "SBR_0", "name": "P_IN1", "dir": "IN", "type": "BOOL", "after": "TESTIN"},
+    {"pou": "SBR_0", "name": "P_INW", "dir": "IN", "type": "WORD"},
+    {"pou": "SBR_0", "name": "P_INOUT1", "dir": "IN_OUT", "type": "BOOL"},
+    {"pou": "SBR_0", "name": "P_OUT1", "dir": "OUT", "type": "BOOL"},
+    {"pou": "SBR_0", "name": "P_OUTW", "dir": "OUT", "type": "WORD"}
+  ],
+  "instructions": [
+    {"instruction": "I_DI", "enable": "V3000.0", "IN": "VW3010", "OUT": "VD3020", "comment": "整数转双整数"},
+    {"instruction": "DI_R", "enable": "V3000.0", "IN": "VD3020", "OUT": "VD3024", "comment": "双整数转实数"},
+    {"instruction": "ROUND", "enable": "V3000.0", "IN": "VD3030", "OUT": "VD3034", "comment": "四舍五入取整"},
+    {"instruction": "TRUNC", "enable": "V3000.0", "IN": "VD3030", "OUT": "VD3050", "comment": "截断取整"},
+    {"instruction": "SHL_W", "enable": "V3000.0", "IN": "VW3040", "N": 3, "OUT": "VW3042", "comment": "字左移3位"},
+    {"instruction": "SHR_W", "enable": "V3000.0", "IN": "VW3040", "N": "VB3044", "OUT": "VW3046", "comment": "字右移，位数取自VB3044"},
+    {"instruction": "SR", "S1": "V3001.0", "R": ["V3001.1", "V3001.2"], "OUT": "V3002.0", "comment": "置位优先触发器"},
+    {"instruction": "RS", "S": ["V3001.3", "V3001.4"], "R1": "V3001.5", "OUT": "V3002.1", "comment": "复位优先触发器"}
+  ]
+}

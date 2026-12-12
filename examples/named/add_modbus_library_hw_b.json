@@ -1,0 +1,41 @@
+{
+  "source": "../../samples/hw_B_SR60.smart",
+  "output": "../output/add_modbus_library_hw_b.smart",
+  "add_library": {
+    "name": "modbus_rtu_master",
+    "base": "VB4000"
+  },
+  "instructions": [
+    {
+      "instruction": "CALL",
+      "pou": "MBUS_CTRL",
+      "enable": "SM0.0",
+      "bindings": {
+        "Mode": "SM0.0",
+        "Baud": 9600,
+        "Parity": 2,
+        "Port": 0,
+        "Timeout": 1000,
+        "Done": "V3100.0",
+        "Error": "VB3101"
+      },
+      "comment": "Modbus 主站初始化（9600, 偶校验, 端口0）"
+    },
+    {
+      "instruction": "CALL",
+      "pou": "MBUS_MSG",
+      "enable": "V3100.0",
+      "bindings": {
+        "First": "V3102.0",
+        "Slave": 1,
+        "RW": 0,
+        "Addr": 40001,
+        "Count": 10,
+        "DataPtr": "&VB3200",
+        "Done": "V3102.1",
+        "Error": "VB3103"
+      },
+      "comment": "读 1 号从站 40001 起 10 个字到 VB3200"
+    }
+  ]
+}

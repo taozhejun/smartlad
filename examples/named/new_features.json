@@ -1,0 +1,239 @@
+{
+  "source": "../output/module_base.smart",
+  "output": "../output/new_features.smart",
+  "address_check": "error",
+  "symbols": [
+    {
+      "name": "NX_Start",
+      "address": "V7000.0",
+      "comment": "新功能示例：启动按钮"
+    },
+    {
+      "name": "NX_Stop",
+      "address": "V7000.2",
+      "comment": "新功能示例：停止按钮"
+    },
+    {
+      "name": "NX_Run",
+      "address": "V7001.0",
+      "comment": "新功能示例：运行（自锁）"
+    }
+  ],
+  "edit_networks": [
+    {
+      "network": 1,
+      "action": "comment",
+      "comment": "改注释示例：MAIN 第1段"
+    },
+    {
+      "pou": "SBR_0",
+      "network": 1,
+      "action": "comment",
+      "comment": "改注释示例：子程序第1段"
+    },
+    {
+      "pou": "SBR_0",
+      "network": 10,
+      "action": "delete"
+    },
+    {
+      "pou": "SBR_0",
+      "network": 2,
+      "action": "replace",
+      "instruction": "instruction MOV_W enable SM0.0 IN 21 OUT VW7070",
+      "comment": "子程序替换示例"
+    }
+  ],
+  "modules": [
+    {
+      "source_pou": "SBR_0",
+      "name": "并联泵",
+      "enable": [
+        {
+          "or": [
+            "V7004.0",
+            "V7004.1"
+          ]
+        }
+      ],
+      "bindings": {
+        "InWord": "VW7050",
+        "Count": "VW7054",
+        "OutWord": "VW7052"
+      }
+    }
+  ],
+  "instructions": [
+    {
+      "instruction": "COIL",
+      "enable": [
+        {
+          "or": [
+            "NX_Start",
+            "NX_Run"
+          ]
+        },
+        "!NX_Stop"
+      ],
+      "OUT": "NX_Run",
+      "comment": "并联：启停自锁"
+    },
+    {
+      "instruction": "MOV_W",
+      "enable": [
+        "V7000.3",
+        {
+          "or": [
+            "V7000.4",
+            [
+              "V7000.5",
+              "!V7000.6"
+            ]
+          ]
+        }
+      ],
+      "IN": 5,
+      "OUT": "VW7010",
+      "comment": "并联在后、分支长短不一"
+    },
+    {
+      "instruction": "SET",
+      "enable": [
+        "V7000.7",
+        {
+          "or": [
+            "V7002.0",
+            "V7002.1",
+            "V7002.2"
+          ]
+        },
+        "P"
+      ],
+      "OUT": "V7001.1",
+      "N": 1
+    },
+    {
+      "instruction": "COIL",
+      "enable": [
+        {
+          "or": [
+            [
+              "V7002.3",
+              {
+                "or": [
+                  "V7002.4",
+                  "V7002.5"
+                ]
+              }
+            ],
+            "V7002.6"
+          ]
+        }
+      ],
+      "OUT": "V7001.2",
+      "title": "嵌套并联"
+    },
+    {
+      "instruction": "COIL",
+      "enable": [
+        {
+          "or": [
+            [
+              "V7003.1",
+              "V7003.2"
+            ],
+            {
+              "or": [
+                "V7003.3",
+                "V7003.4"
+              ]
+            }
+          ]
+        }
+      ],
+      "OUT": "V7001.5"
+    },
+    {
+      "instruction": "COIL",
+      "enable": [
+        "V7003.5",
+        "N"
+      ],
+      "OUT": "V7001.3",
+      "comment": "下降沿"
+    },
+    {
+      "instruction": "COIL",
+      "enable": [
+        "V7003.6",
+        "NOT"
+      ],
+      "OUT": "V7001.4",
+      "comment": "取反"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "VB7005 == 3",
+      "OUT": "V7006.0"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "VB7005 <> 3",
+      "OUT": "V7006.1"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "VB7005 <= VB7007",
+      "OUT": "V7006.2"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "VD7020 >= 70000",
+      "OUT": "V7006.3"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "VD7020 <> VD7024",
+      "OUT": "V7006.4"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "VD7030 > 1.5",
+      "OUT": "V7006.5"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "VD7030 <R VD7034",
+      "OUT": "V7006.6"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "VW7040 > VW7042",
+      "OUT": "V7006.7"
+    },
+    "instruction INC_DW enable SM0.0 IN VD7100 OUT VD7104",
+    "instruction DEC_W enable SM0.0 IN VW7108 OUT VW7110",
+    "instruction DEC_DW enable SM0.0 IN VD7112 OUT VD7116",
+    "instruction INV_W enable SM0.0 IN VW7120 OUT VW7122",
+    "instruction MUL enable SM0.0 IN1 300 IN2 VW7124 OUT VD7126",
+    "instruction DIV enable SM0.0 IN1 1000 IN2 VW7124 OUT VD7130",
+    "instruction WAND_W enable SM0.0 IN1 VW7134 IN2 VW7136 OUT VW7138",
+    "instruction WOR_W enable SM0.0 IN1 VW7134 IN2 VW7136 OUT VW7140",
+    "instruction WXOR_W enable SM0.0 IN1 VW7134 IN2 VW7136 OUT VW7142",
+    "instruction WAND_DW enable SM0.0 IN1 VD7144 IN2 VD7148 OUT VD7152",
+    "instruction WOR_DW enable SM0.0 IN1 VD7144 IN2 VD7148 OUT VD7156",
+    "instruction WXOR_DW enable SM0.0 IN1 VD7144 IN2 VD7148 OUT VD7160",
+    {
+      "instruction": "TON",
+      "enable": "V7003.7",
+      "T": "T120",
+      "PT": 20
+    },
+    {
+      "instruction": "TONR",
+      "enable": "V7003.7",
+      "T": "T20",
+      "PT": 30
+    }
+  ]
+}

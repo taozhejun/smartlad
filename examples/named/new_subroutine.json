@@ -1,0 +1,67 @@
+{
+  "source": "../../samples/sample36a_base.smart",
+  "output": "../output/new_subroutine.smart",
+  "address_check": "error",
+  "new_pous": [
+    "SBR_1",
+    "阀门控制"
+  ],
+  "edit_networks": [
+    {
+      "pou": "SBR_1",
+      "network": 1,
+      "action": "replace",
+      "instruction": {
+        "instruction": "COIL",
+        "enable": "I0.3",
+        "OUT": "Q0.3"
+      },
+      "comment": "新子程序自带10个空网络，可以直接替换"
+    }
+  ],
+  "sbr_networks": [
+    {
+      "pou": "阀门控制",
+      "instructions": [
+        {
+          "instruction": "COIL",
+          "enable": "I0.0",
+          "OUT": "Q0.0",
+          "comment": "追加在第10个空网络后面"
+        },
+        {
+          "instruction": "COIL",
+          "enable": "I0.1",
+          "OUT": "Q0.1"
+        }
+      ]
+    },
+    {
+      "pou": "SBR_0",
+      "instructions": [
+        {
+          "instruction": "COIL",
+          "enable": "I0.2",
+          "OUT": "Q0.2"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "instruction": "CALL",
+      "pou": "阀门控制",
+      "enable": "SM0.0"
+    },
+    {
+      "instruction": "CALL",
+      "pou": "SBR_1",
+      "enable": "SM0.0"
+    },
+    {
+      "instruction": "CALL",
+      "pou": "SBR_0",
+      "enable": "SM0.0"
+    }
+  ]
+}

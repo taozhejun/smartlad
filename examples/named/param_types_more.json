@@ -1,0 +1,31 @@
+{
+  "source": "../../samples/sample31.smart",
+  "output": "../output/param_types_more.smart",
+  "sbr_params": [
+    {"pou": "SBR_0", "name": "TESTIN2", "dir": "IN", "type": "BOOL", "comment": "第二个能流输入"},
+    {"pou": "SBR_0", "name": "IO_INT", "dir": "IN_OUT", "type": "INT"},
+    {"pou": "SBR_0", "name": "IO_DW", "dir": "IN_OUT", "type": "DWORD"},
+    {"pou": "SBR_0", "name": "IO_DI", "dir": "IN_OUT", "type": "DINT", "comment": "双整数输入输出"},
+    {"pou": "SBR_0", "name": "IO_R", "dir": "IN_OUT", "type": "REAL"},
+    {"pou": "SBR_0", "name": "OUT_DI", "dir": "OUT", "type": "DINT"},
+    {"pou": "SBR_0", "name": "OUT_R", "dir": "OUT", "type": "REAL", "comment": "实数输出"}
+  ],
+  "main_temps": [
+    {"name": "T_INT", "type": "INT"},
+    {"name": "T_DW", "type": "DWORD"},
+    {"name": "T_DI", "type": "DINT"},
+    {"name": "T_R", "type": "REAL", "comment": "实数"}
+  ],
+  "instructions": [
+    {"instruction": "CALL", "pou": "SBR_0", "enable": "V3300.0", "title": "能流输入并联，参数绑临时变量",
+     "bindings": {"TESTIN": {"or": ["V3300.1", "V3300.2"]}, "TESTIN2": {"or": ["V3300.3", ["V3300.4", "!V3300.5"]]},
+                  "TESTIN1": "V3301.0", "TESTINOUT": "V3301.1", "TESTINOUT1": "V3301.2",
+                  "IO_INT": "#T_INT", "IO_DW": "#T_DW", "IO_DI": "#T_DI", "IO_R": "#T_R",
+                  "TESTOUT": "V3301.3", "TESTOUT1": "V3301.4", "OUT_DI": "#T_DI", "OUT_R": "#T_R"}},
+    {"instruction": "CALL", "pou": "SBR_0", "enable": {"or": ["V3300.6", "V3300.7"]}, "title": "EN和能流输入都并联，参数绑V区",
+     "bindings": {"TESTIN": "V3302.0", "TESTIN2": {"or": ["V3302.1", "V3302.2", "!V3302.3"]},
+                  "TESTIN1": "V3303.0", "TESTINOUT": "V3303.1", "TESTINOUT1": "V3303.2",
+                  "IO_INT": "VW3310", "IO_DW": "VD3312", "IO_DI": "VD3316", "IO_R": "VD3320",
+                  "TESTOUT": "V3303.3", "TESTOUT1": "V3303.4", "OUT_DI": "VD3324", "OUT_R": "VD3328"}}
+  ]
+}

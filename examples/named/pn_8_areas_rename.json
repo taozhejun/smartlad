@@ -1,0 +1,17 @@
+{
+  "source": "../../samples/pn_8_areas.smart",
+  "output": "../output/pn_8_areas_rename.smart",
+  "address_check": "warn",
+  "profinet": {
+    "transfer_areas": [
+      {"area": "传送区01", "name": "PN输入1"},
+      {"area": "传送区02", "name": "PN输出1"},
+      {"area": "传送区03", "name": "PN输入2"},
+      {"area": "传送区04", "name": "PN输入3"},
+      {"area": "传送区05", "name": "PN输入4"},
+      {"area": "传送区06", "name": "PN输入5"},
+      {"area": "传送区07", "name": "PN输入6"},
+      {"area": "传送区08", "name": "PN输出2"}
+    ]
+  }
+}

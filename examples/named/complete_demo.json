@@ -1,0 +1,80 @@
+{
+  "source": "../output/module_base.smart",
+  "output": "../output/complete_demo.smart",
+  "modules": [
+    {
+      "source_pou": "SBR_0",
+      "name": "泵",
+      "bindings": {
+        "InWord": "VW6000",
+        "Count": "VW6002",
+        "OutWord": "VW6004"
+      }
+    },
+    {
+      "source_pou": "SBR_0",
+      "name": "MotorModuleLong",
+      "bindings": {
+        "InWord": "VW6010",
+        "Count": "VW6012",
+        "OutWord": "VW6014"
+      }
+    },
+    {
+      "source_pou": "SBR_0",
+      "name": "动作累计模块",
+      "bindings": {
+        "InWord": "VW6020",
+        "Count": "VW6022",
+        "OutWord": "VW6024"
+      }
+    }
+  ],
+  "instructions": [
+    "instruction ADD_I enable SM0.0 IN1 12 IN2 VW4600 OUT VW4602",
+    {
+      "instruction": "CTU",
+      "enable": "SM0.0",
+      "CU": "V6100.0",
+      "R": "V6100.1",
+      "C": "C40",
+      "PV": 100
+    },
+    {
+      "instruction": "CTD",
+      "enable": "SM0.0",
+      "CD": "V6100.2",
+      "LD": "V6100.3",
+      "C": "C41",
+      "PV": 100
+    },
+    {
+      "instruction": "CTUD",
+      "enable": "SM0.0",
+      "CU": "V6100.4",
+      "CD": "V6100.5",
+      "R": "V6100.6",
+      "C": "C42",
+      "PV": 100
+    },
+    {
+      "instruction": "MOV_R",
+      "enable": "SM0.0",
+      "IN": -2.5,
+      "OUT": "VD6110"
+    }
+  ],
+  "business": {
+    "start": "V6200.0",
+    "stop": "V6200.1",
+    "fault": "V6200.2",
+    "done": "V6200.3",
+    "reset": "V6200.4",
+    "running": "V6201.0",
+    "alarm": "V6201.1",
+    "timer": "T100",
+    "timeout_ticks": 100,
+    "count": "VW6210",
+    "status": "VW6212"
+  }
+}

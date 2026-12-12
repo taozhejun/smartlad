@@ -1,0 +1,11 @@
+{
+  "source": "../../samples/sample32k_nested_call.smart",
+  "output": "../output/nested_subroutine_call.smart",
+  "address_check": "error",
+  "edit_networks": [
+    {"pou": "SBR_0", "network": 4, "action": "replace", "title": "调用SBR_1，IO1接本子程序参数test3",
+     "instruction": {"instruction": "CALL", "pou": "SBR_1", "enable": "V300.0", "bindings": {"IO1": "#test3"}}},
+    {"pou": "SBR_0", "network": 5, "action": "replace", "title": "调用SBR_1，EN并联，IO1接全局地址",
+     "instruction": {"instruction": "CALL", "pou": "SBR_1", "enable": {"or": ["V300.1", "V300.2"]}, "bindings": {"IO1": "V300.3"}}}
+  ]
+}

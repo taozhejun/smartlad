@@ -1,0 +1,123 @@
+{
+  "source": "../../samples/sample32p_hex_before.smart",
+  "output": "../output/hex_constants.smart",
+  "address_check": "error",
+  "edit_networks": [
+    {
+      "network": 1,
+      "action": "replace",
+      "title": "MOV_B 16#FF（同样本32q）",
+      "instruction": {
+        "instruction": "MOV_B",
+        "enable": "SM0.0",
+        "IN": "16#FF",
+        "OUT": "VB500"
+      }
+    },
+    {
+      "network": 2,
+      "action": "replace",
+      "title": "MOV_W 16#1234（同样本32q）",
+      "instruction": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": "16#1234",
+        "OUT": "VW502"
+      }
+    },
+    {
+      "network": 3,
+      "action": "replace",
+      "title": "MOV_DW 16#12345678（同样本32q）",
+      "instruction": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": "16#12345678",
+        "OUT": "VD504"
+      }
+    },
+    {
+      "network": 4,
+      "action": "replace",
+      "title": "MOV_W 16#FFFF（超过INT上限）",
+      "instruction": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": "16#FFFF",
+        "OUT": "VW510"
+      }
+    },
+    {
+      "network": 5,
+      "action": "replace",
+      "title": "MOV_W 16#5（小数值，仍按字宽）",
+      "instruction": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": "16#5",
+        "OUT": "VW512"
+      }
+    },
+    {
+      "network": 6,
+      "action": "replace",
+      "title": "MOV_DW 16#FFFFFFFF",
+      "instruction": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": "16#FFFFFFFF",
+        "OUT": "VD514"
+      }
+    },
+    {
+      "network": 7,
+      "action": "replace",
+      "title": "MOV_DW 十进制常数100",
+      "instruction": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": 100,
+        "OUT": "VD518"
+      }
+    },
+    {
+      "network": 8,
+      "action": "replace",
+      "title": "比较触点 VW502 > 16#FF",
+      "instruction": {
+        "instruction": "COIL",
+        "enable": "VW502 > 16#FF",
+        "OUT": "V530.0"
+      }
+    },
+    {
+      "network": 9,
+      "action": "replace",
+      "title": "ADD_I IN1=16#10",
+      "instruction": {
+        "instruction": "ADD_I",
+        "enable": "SM0.0",
+        "IN1": "16#10",
+        "IN2": "VW502",
+        "OUT": "VW524"
+      }
+    }
+  ],
+  "instructions": [
+    {
+      "instruction": "MOV_B",
+      "title": "MOV_B 十进制常数7",
+      "enable": "SM0.0",
+      "IN": 7,
+      "OUT": "VB526"
+    },
+    {
+      "instruction": "CTU",
+      "title": "CTU PV=16#20",
+      "C": "C20",
+      "PV": "16#20",
+      "CU": "V540.0",
+      "R": "V540.1"
+    }
+  ]
+}

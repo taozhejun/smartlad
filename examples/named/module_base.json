@@ -1,0 +1,41 @@
+{
+  "source": "../../samples/hw_B_SR60.smart",
+  "output": "../output/module_base.smart",
+  "address_check": "error",
+  "sbr_params": [
+    {
+      "pou": "SBR_0",
+      "name": "InWord",
+      "dir": "IN",
+      "type": "WORD",
+      "comment": "输入值"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "Count",
+      "dir": "IN_OUT",
+      "type": "WORD",
+      "comment": "累计次数"
+    },
+    {
+      "pou": "SBR_0",
+      "name": "OutWord",
+      "dir": "OUT",
+      "type": "WORD",
+      "comment": "输出值"
+    }
+  ],
+  "instructions": [
+    {
+      "instruction": "CALL",
+      "pou": "SBR_0",
+      "enable": "V0.0",
+      "title": "调用模块 SBR_0",
+      "bindings": {
+        "InWord": "VW100",
+        "Count": "VW102",
+        "OutWord": "VW104"
+      }
+    }
+  ]
+}

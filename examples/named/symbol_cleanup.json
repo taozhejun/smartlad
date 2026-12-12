@@ -1,0 +1,49 @@
+{
+  "source": "../output/symbols_demo.smart",
+  "output": "../output/symbol_cleanup.smart",
+  "address_check": "error",
+  "delete_symbol_tables": [
+    "表格 1"
+  ],
+  "symbols": [
+    {
+      "name": "SPD_Low",
+      "address": "V7310.0",
+      "comment": "DEMO_Speed 的第 0 位（与字重叠）",
+      "table": "test",
+      "overlap": true
+    },
+    {
+      "name": "Total_Hi",
+      "address": "VW7312",
+      "comment": "DEMO_Total 的高字（与双字重叠）",
+      "table": "test",
+      "overlap": true
+    }
+  ],
+  "instructions": [
+    {
+      "instruction": "COIL",
+      "enable": [
+        {
+          "or": [
+            [
+              "SPD_Low",
+              "M1_Run"
+            ],
+            "DEMO_Run"
+          ]
+        }
+      ],
+      "OUT": "V7302.0",
+      "comment": "重叠的位符号；短分支触点靠左、导线补在右边"
+    },
+    {
+      "instruction": "MOV_W",
+      "enable": "Always_On",
+      "IN": "Total_Hi",
+      "OUT": "VW7890",
+      "comment": "重叠的字符号"
+    }
+  ]
+}

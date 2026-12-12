@@ -1,0 +1,21 @@
+{
+  "source": "../../samples/sample31.smart",
+  "output": "../output/parallel_flow_and_temp.smart",
+  "main_temps": [
+    {"name": "T_BOOL", "type": "BOOL", "comment": "位"},
+    {"name": "T_BYTE", "type": "BYTE"},
+    {"name": "T_WORD", "type": "WORD"},
+    {"name": "T_INT", "type": "INT", "comment": "整数"},
+    {"name": "T_DWORD", "type": "DWORD"},
+    {"name": "T_DINT", "type": "DINT"},
+    {"name": "T_REAL", "type": "REAL", "comment": "实数"}
+  ],
+  "instructions": [
+    {"instruction": "CALL", "pou": "SBR_0", "enable": {"or": ["V3200.0", "V3200.1"]}, "title": "调用SBR_0（EN两路并联，TESTIN一个触点）",
+     "bindings": {"TESTIN": "V3200.2", "TESTIN1": "V3201.0", "TESTINOUT": "V3201.1", "TESTINOUT1": "V3201.2",
+                  "TESTOUT": "V3202.0", "TESTOUT1": "V3202.1"}},
+    {"instruction": "CALL", "pou": "SBR_0", "enable": ["V3200.3", {"or": ["V3200.4", ["V3200.5", "!V3200.6"], "V3200.7"]}], "title": "调用SBR_0（EN串联加三路并联，TESTIN串联两个触点）",
+     "bindings": {"TESTIN": ["V3203.0", "!V3203.1"], "TESTIN1": "V3204.0", "TESTINOUT": "V3204.1", "TESTINOUT1": "V3204.2",
+                  "TESTOUT": "V3205.0", "TESTOUT1": "V3205.1"}}
+  ]
+}

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test runs (tests create temporary folders inside samples/)
+samples/smart-accept-*/
+samples/smart-ext-*/
+samples/smart-next-*/
+samples/smart-public-*/
+samples/tmp*/
+
+# Research material with Siemens DLLs and local dumps: never publish
+com-compile-research/
+
+# Early decoder output from a real project
+archive/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Client project and everything derived from it (A1 project, official_* samples built from it, old outputs,
+# the A1-based examples and tests): kept locally, never published
+private/

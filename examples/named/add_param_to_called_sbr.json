@@ -1,0 +1,15 @@
+{
+  "source": "../../samples/param_types_more_saved.smart",
+  "output": "../output/add_param_to_called_sbr.smart",
+  "address_check": "error",
+  "sbr_params": [
+    {"pou": "SBR_0", "name": "TESTIN3", "dir": "IN", "type": "BOOL", "comment": "第三个能流输入",
+     "call_binding": "V3600.0", "call_bindings": {"MAIN:12": {"or": ["V3600.1", "V3600.2"]}}},
+    {"pou": "SBR_0", "name": "P_W", "dir": "IN", "type": "WORD",
+     "call_binding": 1000, "call_bindings": {"MAIN:12": "VW3610"}},
+    {"pou": "SBR_0", "name": "IO_W", "dir": "IN_OUT", "type": "WORD", "call_binding": "VW3602"},
+    {"pou": "SBR_0", "name": "OUT_W", "dir": "OUT", "type": "WORD",
+     "call_bindings": {"MAIN:11": "VW3604", "MAIN:12": "VW3606"}},
+    {"pou": "SBR_0", "name": "T_X", "dir": "TEMP", "type": "INT"}
+  ]
+}

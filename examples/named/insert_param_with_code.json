@@ -1,0 +1,10 @@
+{
+  "source": "../../samples/sample32i_sbr_with_code.smart",
+  "output": "../output/insert_param_with_code.smart",
+  "address_check": "error",
+  "sbr_params": [
+    {"pou": "SBR_0", "name": "test_新", "dir": "IN", "type": "BOOL", "before": "test3", "call_binding": "CPU_输入0"},
+    {"pou": "SBR_0", "name": "OU新", "dir": "OUT", "type": "BOOL", "after": "OU3", "call_binding": "V200.0"},
+    {"pou": "SBR_0", "name": "OU_W新", "dir": "OUT", "type": "WORD", "before": "OU6", "call_binding": "VW210"}
+  ]
+}

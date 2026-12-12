@@ -1,0 +1,17 @@
+{
+  "source": "../output/symbols_demo.smart",
+  "output": "../output/symbol_rename_used.smart",
+  "address_check": "error",
+  "symbol_edits": [
+    {
+      "name": "DEMO_Stop",
+      "action": "modify",
+      "rename": "停止按钮_改名后"
+    },
+    {
+      "name": "DEMO_Speed",
+      "action": "modify",
+      "rename": "SPD"
+    }
+  ]
+}

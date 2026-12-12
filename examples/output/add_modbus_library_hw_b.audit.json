@@ -1,0 +1,98 @@
+{
+  "output": "add_modbus_library_hw_b.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "MBUS_CTRL",
+        "enable": "SM0.0",
+        "bindings": {
+          "Mode": "SM0.0",
+          "Baud": 9600,
+          "Parity": 2,
+          "Port": 0,
+          "Timeout": 1000,
+          "Done": "V3100.0",
+          "Error": "VB3101"
+        },
+        "comment": "Modbus 主站初始化（9600, 偶校验, 端口0）"
+      },
+      "pou": "MBUS_CTRL",
+      "number": 1,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "comment": "Modbus 主站初始化（9600, 偶校验, 端口0）",
+      "network": 26
+    },
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "MBUS_MSG",
+        "enable": "V3100.0",
+        "bindings": {
+          "First": "V3102.0",
+          "Slave": 1,
+          "RW": 0,
+          "Addr": 40001,
+          "Count": 10,
+          "DataPtr": "&VB3200",
+          "Done": "V3102.1",
+          "Error": "VB3103"
+        },
+        "comment": "读 1 号从站 40001 起 10 个字到 VB3200"
+      },
+      "pou": "MBUS_MSG",
+      "number": 2,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "comment": "读 1 号从站 40001 起 10 个字到 VB3200",
+      "network": 27
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "58bb01f8003f61815701a6d6a4afae9a51797bd024408371404b83c598e156d1",
+  "library_added": {
+    "name": "modbus_rtu_master",
+    "base": "VB4000",
+    "range": "VB4000~VB4285",
+    "numbers": {
+      "MBUS_CTRL": 1,
+      "MBUS_MSG": 2,
+      "MBUSM1": 3,
+      "MBUSM2_INT": 1
+    },
+    "after_existing_sbr": true,
+    "after_existing_int": true,
+    "base_moved": false,
+    "no_profinet": true,
+    "overlap_warnings": []
+  },
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  },
+  "needs_official_compile": {
+    "operand_codes": [],
+    "instructions": [],
+    "cell_types": [],
+    "features": [
+      "modbus_library_after_int",
+      "modbus_library_no_profinet"
+    ]
+  }
+}

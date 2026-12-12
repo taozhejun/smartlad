@@ -1,0 +1,61 @@
+{
+  "output": "pn_transfer_area.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "cd8a44b4459670b05b938294c0c07b9f933f7a0bf3980e1b62c6503b1cb99d70",
+  "profinet": {
+    "name_before": "plc200b2",
+    "name": "plc200b2",
+    "ip_before": "192.168.41.18",
+    "subnet_mask_before": "255.255.255.0",
+    "gateway_before": "192.168.41.100",
+    "ip": "192.168.41.18",
+    "subnet_mask": "255.255.255.0",
+    "gateway": "192.168.41.100",
+    "mask_changed": false,
+    "transfer_before": [
+      {
+        "name": "传送区01",
+        "type": "I",
+        "address": 1152,
+        "length": 40
+      },
+      {
+        "name": "传送区02",
+        "type": "Q",
+        "address": 1152,
+        "length": 40
+      }
+    ],
+    "transfer": [
+      {
+        "name": "传送区01",
+        "type": "I",
+        "address": 1160,
+        "length": 60
+      },
+      {
+        "name": "传送区02",
+        "type": "Q",
+        "address": 1160,
+        "length": 60
+      }
+    ],
+    "transfer_changed": true,
+    "transfer_areas_changed": false,
+    "missing_addresses": [],
+    "notes": [
+      "PN 控制器侧（如 S7-1200/1500 的 TIA 工程）里的设备名/IP 要改成一致",
+      "PN 控制器侧的 IDevice 传送区（个数、I/O 长度与地址）也要按新设置改；程序里读写传送区的 IB/QB 地址请自行核对"
+    ]
+  },
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "../../samples/sample33r_delete_sbr_before.smart",
+  "output": "../output/delete_subroutine_gap.smart",
+  "address_check": "error",
+  "edit_networks": [
+    {
+      "network": 9,
+      "action": "delete"
+    }
+  ],
+  "delete_pous": [
+    "SBR_0"
+  ]
+}

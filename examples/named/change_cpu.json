@@ -1,0 +1,8 @@
+{
+  "source": "../../samples/hw_D_SR60_2DE16_DR08.smart",
+  "output": "../output/change_cpu.smart",
+  "hardware": {
+    "cpu": "ST40",
+    "modules": ["DE16", "DR08", "AE04", "AQ04"]
+  }
+}

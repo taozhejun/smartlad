@@ -1,0 +1,208 @@
+{
+  "source": "../output/module_base.smart",
+  "output": "../output/extended_features.smart",
+  "address_check": "error",
+  "symbols": [
+    {
+      "name": "EXT_RunLamp",
+      "address": "V6602.1",
+      "comment": "扩展示例：运行指示（V位，驱动 CPU_输出17=Q2.1）"
+    },
+    {
+      "name": "EXT_Speed",
+      "address": "VW6600",
+      "comment": "扩展示例：速度设定",
+      "table": "表格 1"
+    },
+    {
+      "name": "EXT_Enable",
+      "address": "V6602.0",
+      "comment": "扩展示例：允许"
+    }
+  ],
+  "edit_networks": [
+    {
+      "network": 1,
+      "action": "replace",
+      "instruction": "instruction MOV_W enable SM0.0 IN 7 OUT VW6700"
+    },
+    {
+      "network": 2,
+      "action": "delete"
+    }
+  ],
+  "modules": [
+    {
+      "source_pou": "SBR_0",
+      "name": "条件泵",
+      "enable": [
+        "V6700.0",
+        "P",
+        "!V6700.1",
+        "VW6702 >= 3"
+      ],
+      "bindings": {
+        "InWord": "IW0",
+        "Count": "VW6704",
+        "OutWord": "MW12"
+      }
+    },
+    {
+      "source_pou": "SBR_0",
+      "name": "DualConst",
+      "bindings": {
+        "InWord": 25,
+        "Count": "VW6712",
+        "OutWord": "QW6"
+      }
+    }
+  ],
+  "instructions": [
+    "instruction SUB_I enable SM0.0 IN1 100 IN2 VW6400 OUT VW6402",
+    "instruction MUL_I enable SM0.0 IN1 3 IN2 VW6400 OUT VW6404",
+    "instruction DIV_I enable SM0.0 IN1 1000 IN2 VW6400 OUT VW6406",
+    "instruction ADD_DI enable SM0.0 IN1 70000 IN2 VD6410 OUT VD6414",
+    "instruction SUB_DI enable SM0.0 IN1 70000 IN2 VD6410 OUT VD6418",
+    "instruction MUL_DI enable SM0.0 IN1 -3 IN2 VD6410 OUT VD6422",
+    "instruction DIV_DI enable SM0.0 IN1 70000 IN2 VD6410 OUT VD6426",
+    "instruction ADD_R enable SM0.0 IN1 1.5 IN2 VD6440 OUT VD6444",
+    "instruction SUB_R enable SM0.0 IN1 1.5 IN2 VD6440 OUT VD6448",
+    "instruction MUL_R enable SM0.0 IN1 1.5 IN2 VD6440 OUT VD6452",
+    "instruction DIV_R enable SM0.0 IN1 1.5 IN2 VD6440 OUT VD6456",
+    "instruction BLKMOV_W enable SM0.0 IN VW6500 N 3 OUT VW6510",
+    "instruction INV_DW enable SM0.0 IN VD6520 OUT VD6524",
+    {
+      "instruction": "MOV_W",
+      "enable": [
+        "VW6400 >= 5",
+        "VW6400 <> 7",
+        "VW6400 == 6",
+        "VW6400 > 5",
+        "VW6400 < 9",
+        "VW6400 <= VW6402"
+      ],
+      "IN": 1,
+      "OUT": "VW6530"
+    },
+    {
+      "instruction": "MOV_W",
+      "enable": "VB6532 >= 10",
+      "IN": 2,
+      "OUT": "VW6534"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "I0.0",
+      "OUT": "Q2.0"
+    },
+    {
+      "instruction": "MOV_B",
+      "enable": "M5.0",
+      "IN": "IB1",
+      "OUT": "QB3"
+    },
+    {
+      "instruction": "MOV_W",
+      "enable": "SM0.0",
+      "IN": "IW2",
+      "OUT": "MW6"
+    },
+    {
+      "instruction": "MOV_DW",
+      "enable": "SM0.0",
+      "IN": "VD6520",
+      "OUT": "MD8"
+    },
+    {
+      "instruction": "SET",
+      "enable": "Clock_1s",
+      "OUT": "M5.1",
+      "N": 1
+    },
+    {
+      "instruction": "SET",
+      "enable": "SM0.1",
+      "OUT": "M5.2",
+      "N": 1
+    },
+    {
+      "instruction": "COIL",
+      "enable": [
+        "V6401.0",
+        "P"
+      ],
+      "OUT": "EXT_RunLamp"
+    },
+    {
+      "instruction": "MOV_W",
+      "enable": "EXT_Enable",
+      "IN": 1234,
+      "OUT": "EXT_Speed"
+    },
+    {
+      "instruction": "COIL",
+      "enable": "EXT_RunLamp",
+      "OUT": "CPU_输出17"
+    }
+  ],
+  "business": [
+    {
+      "template": "start_stop_alarm",
+      "start": "V6800.0",
+      "stop": "V6800.1",
+      "fault": "V6800.2",
+      "done": "V6800.3",
+      "reset": "V6800.4",
+      "running": "V6801.0",
+      "alarm": "V6801.1",
+      "timer": "T101",
+      "timeout_ticks": 50,
+      "count": "VW6810",
+      "status": "VW6812",
+      "power_on_init": true,
+      "start_edge": "button"
+    },
+    {
+      "template": "start_stop",
+      "start": "V6900.0",
+      "stop": "V6900.1",
+      "fault": "V6900.2",
+      "output": "Q2.2",
+      "power_on_init": true
+    },
+    {
+      "template": "fwd_rev",
+      "forward": "V6901.0",
+      "reverse": "V6901.1",
+      "stop": "V6901.2",
+      "forward_out": "Q2.3",
+      "reverse_out": "Q2.4"
+    },
+    {
+      "template": "flash",
+      "alarm": "V6902.0",
+      "lamp": "Q2.5",
+      "ack": "V6902.1",
+      "ack_memory": "V6902.2"
+    },
+    {
+      "template": "sequence",
+      "step": "VW6910",
+      "start": "V6903.0",
+      "reset": "V6903.1",
+      "steps": [
+        {
+          "when": "V6903.2",
+          "output": "Q2.6"
+        },
+        {
+          "when": [
+            "V6903.3",
+            "V6903.4"
+          ],
+          "output": "Q2.7"
+        }
+      ]
+    }
+  ]
+}

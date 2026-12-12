@@ -1,0 +1,227 @@
+{
+  "output": "hex_constants.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "MOV_B",
+      "parameters": {
+        "instruction": "MOV_B",
+        "title": "MOV_B 十进制常数7",
+        "enable": "SM0.0",
+        "IN": 7,
+        "OUT": "VB526"
+      },
+      "cell_types": [
+        0,
+        20,
+        415
+      ],
+      "parallel": false,
+      "title": "MOV_B 十进制常数7",
+      "network": 10
+    },
+    {
+      "instruction": "CTU",
+      "parameters": {
+        "instruction": "CTU",
+        "title": "CTU PV=16#20",
+        "C": "C20",
+        "PV": "16#20",
+        "CU": "V540.0",
+        "R": "V540.1"
+      },
+      "cell_types": [
+        1,
+        20,
+        310
+      ],
+      "parallel": false,
+      "box_parallel_input": false,
+      "counter_no_enable": true,
+      "title": "CTU PV=16#20",
+      "network": 11
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": false,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "5a245b85285aeaebe77f9922e8ce666cbf47e32a143ac0cb30efffd041df3dd9",
+  "edited_networks": [
+    {
+      "instruction": "MOV_B",
+      "parameters": {
+        "instruction": "MOV_B",
+        "enable": "SM0.0",
+        "IN": "16#FF",
+        "OUT": "VB500"
+      },
+      "cell_types": [
+        0,
+        20,
+        415
+      ],
+      "parallel": false,
+      "network": 1,
+      "action": "replace",
+      "new_position": 1,
+      "title": "MOV_B 16#FF（同样本32q）"
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": "16#1234",
+        "OUT": "VW502"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 2,
+      "action": "replace",
+      "new_position": 2,
+      "title": "MOV_W 16#1234（同样本32q）"
+    },
+    {
+      "instruction": "MOV_DW",
+      "parameters": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": "16#12345678",
+        "OUT": "VD504"
+      },
+      "cell_types": [
+        0,
+        20,
+        417
+      ],
+      "parallel": false,
+      "network": 3,
+      "action": "replace",
+      "new_position": 3,
+      "title": "MOV_DW 16#12345678（同样本32q）"
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": "16#FFFF",
+        "OUT": "VW510"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 4,
+      "action": "replace",
+      "new_position": 4,
+      "title": "MOV_W 16#FFFF（超过INT上限）"
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": "16#5",
+        "OUT": "VW512"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 5,
+      "action": "replace",
+      "new_position": 5,
+      "title": "MOV_W 16#5（小数值，仍按字宽）"
+    },
+    {
+      "instruction": "MOV_DW",
+      "parameters": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": "16#FFFFFFFF",
+        "OUT": "VD514"
+      },
+      "cell_types": [
+        0,
+        20,
+        417
+      ],
+      "parallel": false,
+      "network": 6,
+      "action": "replace",
+      "new_position": 6,
+      "title": "MOV_DW 16#FFFFFFFF"
+    },
+    {
+      "instruction": "MOV_DW",
+      "parameters": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": 100,
+        "OUT": "VD518"
+      },
+      "cell_types": [
+        0,
+        20,
+        417
+      ],
+      "parallel": false,
+      "network": 7,
+      "action": "replace",
+      "new_position": 7,
+      "title": "MOV_DW 十进制常数100"
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VW502 > 16#FF",
+        "OUT": "V530.0"
+      },
+      "cell_types": [
+        27,
+        178
+      ],
+      "parallel": false,
+      "network": 8,
+      "action": "replace",
+      "new_position": 8,
+      "title": "比较触点 VW502 > 16#FF"
+    },
+    {
+      "instruction": "ADD_I",
+      "parameters": {
+        "instruction": "ADD_I",
+        "enable": "SM0.0",
+        "IN1": "16#10",
+        "IN2": "VW502",
+        "OUT": "VW524"
+      },
+      "cell_types": [
+        0,
+        20,
+        345
+      ],
+      "parallel": false,
+      "network": 9,
+      "action": "replace",
+      "new_position": 9,
+      "title": "ADD_I IN1=16#10"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

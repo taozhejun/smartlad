@@ -1,0 +1,7 @@
+{
+  "source": "../../samples/sample30.smart",
+  "output": "../output/pn_rename.smart",
+  "profinet": {
+    "name": "plc200-line2"
+  }
+}

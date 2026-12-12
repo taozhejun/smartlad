@@ -1,0 +1,12 @@
+{
+  "source": "../../samples/sample31.smart",
+  "output": "../output/power_flow_call.smart",
+  "instructions": [
+    {"instruction": "CALL", "pou": "SBR_0", "enable": "V3100.0", "title": "调用SBR_0（能流输入TESTIN接一个触点）",
+     "bindings": {"TESTIN": "V3100.1", "TESTIN1": "V3101.0", "TESTINOUT": "V3101.1", "TESTINOUT1": "V3101.2",
+                  "TESTOUT": "V3102.0", "TESTOUT1": "V3102.1"}},
+    {"instruction": "CALL", "pou": "SBR_0", "enable": ["V3100.2", "V3100.3"], "title": "调用SBR_0（EN串联两个触点，TESTIN串联常闭和上升沿）",
+     "bindings": {"TESTIN": ["V3100.4", "!V3100.5", "P"], "TESTIN1": "V3103.0", "TESTINOUT": "V3103.1", "TESTINOUT1": "V3103.2",
+                  "TESTOUT": "V3104.0", "TESTOUT1": "V3104.1"}}
+  ]
+}

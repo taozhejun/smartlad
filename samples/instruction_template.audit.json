@@ -1,0 +1,636 @@
+{
+  "output": "instruction_template.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "I0.0",
+        "OUT": "Q0.0",
+        "title": "常开触点、线圈"
+      },
+      "cell_types": [
+        20,
+        27
+      ],
+      "parallel": false,
+      "title": "常开触点、线圈",
+      "network": 26
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          "I0.1",
+          "P"
+        ],
+        "OUT": "M0.0",
+        "title": "上升沿"
+      },
+      "cell_types": [
+        20,
+        25,
+        27
+      ],
+      "parallel": false,
+      "title": "上升沿",
+      "network": 27
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": "V0.0",
+        "OUT": "V0.1",
+        "N": 1,
+        "title": "置位"
+      },
+      "cell_types": [
+        20,
+        29
+      ],
+      "parallel": false,
+      "title": "置位",
+      "network": 28
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "!V0.0",
+        "OUT": "V0.1",
+        "N": 1,
+        "title": "常闭触点、复位"
+      },
+      "cell_types": [
+        21,
+        32
+      ],
+      "parallel": false,
+      "title": "常闭触点、复位",
+      "network": 29
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": {
+          "or": [
+            "I0.2",
+            "I0.3"
+          ]
+        },
+        "OUT": "Q0.1",
+        "title": "并联"
+      },
+      "cell_types": [
+        20,
+        27
+      ],
+      "parallel": true,
+      "title": "并联",
+      "network": 30
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          "I0.4",
+          {
+            "or": [
+              "I0.5",
+              [
+                "I0.6",
+                "!I0.7"
+              ]
+            ]
+          }
+        ],
+        "OUT": "Q0.2",
+        "title": "分支长短不一的并联"
+      },
+      "cell_types": [
+        0,
+        1,
+        20,
+        21,
+        27
+      ],
+      "parallel": true,
+      "title": "分支长短不一的并联",
+      "network": 31
+    },
+    {
+      "instruction": "MOV_B",
+      "parameters": {
+        "instruction": "MOV_B",
+        "enable": "SM0.0",
+        "IN": 128,
+        "OUT": "VB10",
+        "title": "传送"
+      },
+      "cell_types": [
+        0,
+        20,
+        415
+      ],
+      "parallel": false,
+      "title": "传送",
+      "network": 32
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": 20,
+        "OUT": "VW12"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 33
+    },
+    {
+      "instruction": "MOV_DW",
+      "parameters": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": "VD20",
+        "OUT": "VD24"
+      },
+      "cell_types": [
+        0,
+        20,
+        417
+      ],
+      "parallel": false,
+      "network": 34
+    },
+    {
+      "instruction": "MOV_DW",
+      "parameters": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": "ID0",
+        "OUT": "VD130"
+      },
+      "cell_types": [
+        0,
+        20,
+        417
+      ],
+      "parallel": false,
+      "network": 35
+    },
+    {
+      "instruction": "MOV_DW",
+      "parameters": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": "&VB200",
+        "OUT": "VD134",
+        "title": "取地址"
+      },
+      "cell_types": [
+        0,
+        20,
+        417
+      ],
+      "parallel": false,
+      "title": "取地址",
+      "network": 36
+    },
+    {
+      "instruction": "MOV_R",
+      "parameters": {
+        "instruction": "MOV_R",
+        "enable": "SM0.0",
+        "IN": 1.5,
+        "OUT": "VD28"
+      },
+      "cell_types": [
+        0,
+        20,
+        418
+      ],
+      "parallel": false,
+      "network": 37
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": [
+          "VB30 >= 10",
+          "VW32 == 1",
+          "VW32 <> 2",
+          "VW32 >= 3",
+          "VW32 <= 4"
+        ],
+        "IN": 1,
+        "OUT": "VW34",
+        "title": "比较触点"
+      },
+      "cell_types": [
+        0,
+        172,
+        176,
+        177,
+        178,
+        179,
+        416
+      ],
+      "parallel": false,
+      "title": "比较触点",
+      "network": 38
+    },
+    {
+      "instruction": "ADD_I",
+      "parameters": {
+        "instruction": "ADD_I",
+        "enable": "SM0.0",
+        "IN1": 1,
+        "IN2": "VW40",
+        "OUT": "VW42"
+      },
+      "cell_types": [
+        0,
+        20,
+        345
+      ],
+      "parallel": false,
+      "network": 39
+    },
+    {
+      "instruction": "SUB_I",
+      "parameters": {
+        "instruction": "SUB_I",
+        "enable": "SM0.0",
+        "IN1": 1,
+        "IN2": "VW40",
+        "OUT": "VW44"
+      },
+      "cell_types": [
+        0,
+        20,
+        347
+      ],
+      "parallel": false,
+      "network": 40
+    },
+    {
+      "instruction": "MUL_I",
+      "parameters": {
+        "instruction": "MUL_I",
+        "enable": "SM0.0",
+        "IN1": 2,
+        "IN2": "VW40",
+        "OUT": "VW46"
+      },
+      "cell_types": [
+        0,
+        20,
+        350
+      ],
+      "parallel": false,
+      "network": 41
+    },
+    {
+      "instruction": "DIV_I",
+      "parameters": {
+        "instruction": "DIV_I",
+        "enable": "SM0.0",
+        "IN1": 2,
+        "IN2": "VW40",
+        "OUT": "VW48"
+      },
+      "cell_types": [
+        0,
+        20,
+        353
+      ],
+      "parallel": false,
+      "network": 42
+    },
+    {
+      "instruction": "ADD_DI",
+      "parameters": {
+        "instruction": "ADD_DI",
+        "enable": "SM0.0",
+        "IN1": 70000,
+        "IN2": "VD50",
+        "OUT": "VD54"
+      },
+      "cell_types": [
+        0,
+        20,
+        346
+      ],
+      "parallel": false,
+      "network": 43
+    },
+    {
+      "instruction": "SUB_DI",
+      "parameters": {
+        "instruction": "SUB_DI",
+        "enable": "SM0.0",
+        "IN1": 70000,
+        "IN2": "VD50",
+        "OUT": "VD58"
+      },
+      "cell_types": [
+        0,
+        20,
+        348
+      ],
+      "parallel": false,
+      "network": 44
+    },
+    {
+      "instruction": "MUL_DI",
+      "parameters": {
+        "instruction": "MUL_DI",
+        "enable": "SM0.0",
+        "IN1": 3,
+        "IN2": "VD50",
+        "OUT": "VD62"
+      },
+      "cell_types": [
+        0,
+        20,
+        351
+      ],
+      "parallel": false,
+      "network": 45
+    },
+    {
+      "instruction": "DIV_DI",
+      "parameters": {
+        "instruction": "DIV_DI",
+        "enable": "SM0.0",
+        "IN1": 3,
+        "IN2": "VD50",
+        "OUT": "VD66"
+      },
+      "cell_types": [
+        0,
+        20,
+        354
+      ],
+      "parallel": false,
+      "network": 46
+    },
+    {
+      "instruction": "ADD_R",
+      "parameters": {
+        "instruction": "ADD_R",
+        "enable": "SM0.0",
+        "IN1": 1.5,
+        "IN2": "VD70",
+        "OUT": "VD74"
+      },
+      "cell_types": [
+        0,
+        20,
+        330
+      ],
+      "parallel": false,
+      "network": 47
+    },
+    {
+      "instruction": "SUB_R",
+      "parameters": {
+        "instruction": "SUB_R",
+        "enable": "SM0.0",
+        "IN1": 1.5,
+        "IN2": "VD70",
+        "OUT": "VD78"
+      },
+      "cell_types": [
+        0,
+        20,
+        331
+      ],
+      "parallel": false,
+      "network": 48
+    },
+    {
+      "instruction": "MUL_R",
+      "parameters": {
+        "instruction": "MUL_R",
+        "enable": "SM0.0",
+        "IN1": 1.5,
+        "IN2": "VD70",
+        "OUT": "VD82"
+      },
+      "cell_types": [
+        0,
+        20,
+        332
+      ],
+      "parallel": false,
+      "network": 49
+    },
+    {
+      "instruction": "DIV_R",
+      "parameters": {
+        "instruction": "DIV_R",
+        "enable": "SM0.0",
+        "IN1": 1.5,
+        "IN2": "VD70",
+        "OUT": "VD86"
+      },
+      "cell_types": [
+        0,
+        20,
+        333
+      ],
+      "parallel": false,
+      "network": 50
+    },
+    {
+      "instruction": "INC_W",
+      "parameters": {
+        "instruction": "INC_W",
+        "enable": "SM0.0",
+        "IN": "VW90",
+        "OUT": "VW90"
+      },
+      "cell_types": [
+        0,
+        20,
+        356
+      ],
+      "parallel": false,
+      "network": 51
+    },
+    {
+      "instruction": "INV_DW",
+      "parameters": {
+        "instruction": "INV_DW",
+        "enable": "SM0.0",
+        "IN": "VD92",
+        "OUT": "VD96"
+      },
+      "cell_types": [
+        0,
+        20,
+        382
+      ],
+      "parallel": false,
+      "network": 52
+    },
+    {
+      "instruction": "BLKMOV_W",
+      "parameters": {
+        "instruction": "BLKMOV_W",
+        "enable": "SM0.0",
+        "IN": "VW100",
+        "N": 3,
+        "OUT": "VW110"
+      },
+      "cell_types": [
+        0,
+        20,
+        420
+      ],
+      "parallel": false,
+      "network": 53
+    },
+    {
+      "instruction": "TON",
+      "parameters": {
+        "instruction": "TON",
+        "enable": "V120.0",
+        "T": "T37",
+        "PT": 500,
+        "title": "定时器"
+      },
+      "cell_types": [
+        20,
+        500
+      ],
+      "parallel": false,
+      "time_base_ms": 100,
+      "title": "定时器",
+      "network": 54
+    },
+    {
+      "instruction": "TOF",
+      "parameters": {
+        "instruction": "TOF",
+        "enable": "V120.1",
+        "T": "T38",
+        "PT": 100
+      },
+      "cell_types": [
+        20,
+        502
+      ],
+      "parallel": false,
+      "time_base_ms": 100,
+      "network": 55
+    },
+    {
+      "instruction": "TONR",
+      "parameters": {
+        "instruction": "TONR",
+        "enable": "V120.2",
+        "T": "T1",
+        "PT": 100
+      },
+      "cell_types": [
+        20,
+        501
+      ],
+      "parallel": false,
+      "time_base_ms": 10,
+      "network": 56
+    },
+    {
+      "instruction": "CTU",
+      "parameters": {
+        "instruction": "CTU",
+        "C": "C0",
+        "PV": 10,
+        "CU": "V121.0",
+        "R": "V121.1",
+        "title": "计数器"
+      },
+      "cell_types": [
+        1,
+        20,
+        310
+      ],
+      "parallel": false,
+      "box_parallel_input": false,
+      "counter_no_enable": true,
+      "title": "计数器",
+      "network": 57
+    },
+    {
+      "instruction": "CTD",
+      "parameters": {
+        "instruction": "CTD",
+        "C": "C1",
+        "PV": 10,
+        "CD": "V121.2",
+        "LD": "V121.3"
+      },
+      "cell_types": [
+        1,
+        20,
+        311
+      ],
+      "parallel": false,
+      "box_parallel_input": false,
+      "counter_no_enable": true,
+      "network": 58
+    },
+    {
+      "instruction": "CTUD",
+      "parameters": {
+        "instruction": "CTUD",
+        "C": "C2",
+        "PV": 10,
+        "CU": "V121.4",
+        "CD": "V121.5",
+        "R": "V121.6"
+      },
+      "cell_types": [
+        1,
+        20,
+        312
+      ],
+      "parallel": false,
+      "box_parallel_input": false,
+      "counter_no_enable": true,
+      "network": 59
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "50773a3b84e0982733f8ca333a126360edeee299089be9aca648e3c9a6101730",
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  },
+  "needs_official_compile": {
+    "operand_codes": [
+      "000801"
+    ],
+    "instructions": [],
+    "cell_types": [],
+    "features": []
+  }
+}

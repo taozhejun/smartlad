@@ -1,0 +1,1072 @@
+{
+  "output": "extended_features.smart",
+  "modules": [
+    {
+      "name": "条件泵",
+      "number": 1,
+      "bindings": {
+        "InWord": "IW0",
+        "Count": "VW6704",
+        "OutWord": "MW12"
+      },
+      "enable": [
+        "V6700.0",
+        "P",
+        "!V6700.1",
+        "VW6702 >= 3"
+      ],
+      "opaque_bytes_preserved": true
+    },
+    {
+      "name": "DualConst",
+      "number": 2,
+      "bindings": {
+        "InWord": 25,
+        "Count": "VW6712",
+        "OutWord": "QW6"
+      },
+      "enable": "SM0.0",
+      "opaque_bytes_preserved": true
+    }
+  ],
+  "networks": [
+    {
+      "instruction": "SUB_I",
+      "parameters": {
+        "instruction": "SUB_I",
+        "enable": "SM0.0",
+        "IN1": 100,
+        "IN2": "VW6400",
+        "OUT": "VW6402"
+      },
+      "cell_types": [
+        0,
+        20,
+        347
+      ],
+      "parallel": false,
+      "network": 28
+    },
+    {
+      "instruction": "MUL_I",
+      "parameters": {
+        "instruction": "MUL_I",
+        "enable": "SM0.0",
+        "IN1": 3,
+        "IN2": "VW6400",
+        "OUT": "VW6404"
+      },
+      "cell_types": [
+        0,
+        20,
+        350
+      ],
+      "parallel": false,
+      "network": 29
+    },
+    {
+      "instruction": "DIV_I",
+      "parameters": {
+        "instruction": "DIV_I",
+        "enable": "SM0.0",
+        "IN1": 1000,
+        "IN2": "VW6400",
+        "OUT": "VW6406"
+      },
+      "cell_types": [
+        0,
+        20,
+        353
+      ],
+      "parallel": false,
+      "network": 30
+    },
+    {
+      "instruction": "ADD_DI",
+      "parameters": {
+        "instruction": "ADD_DI",
+        "enable": "SM0.0",
+        "IN1": 70000,
+        "IN2": "VD6410",
+        "OUT": "VD6414"
+      },
+      "cell_types": [
+        0,
+        20,
+        346
+      ],
+      "parallel": false,
+      "network": 31
+    },
+    {
+      "instruction": "SUB_DI",
+      "parameters": {
+        "instruction": "SUB_DI",
+        "enable": "SM0.0",
+        "IN1": 70000,
+        "IN2": "VD6410",
+        "OUT": "VD6418"
+      },
+      "cell_types": [
+        0,
+        20,
+        348
+      ],
+      "parallel": false,
+      "network": 32
+    },
+    {
+      "instruction": "MUL_DI",
+      "parameters": {
+        "instruction": "MUL_DI",
+        "enable": "SM0.0",
+        "IN1": -3,
+        "IN2": "VD6410",
+        "OUT": "VD6422"
+      },
+      "cell_types": [
+        0,
+        20,
+        351
+      ],
+      "parallel": false,
+      "network": 33
+    },
+    {
+      "instruction": "DIV_DI",
+      "parameters": {
+        "instruction": "DIV_DI",
+        "enable": "SM0.0",
+        "IN1": 70000,
+        "IN2": "VD6410",
+        "OUT": "VD6426"
+      },
+      "cell_types": [
+        0,
+        20,
+        354
+      ],
+      "parallel": false,
+      "network": 34
+    },
+    {
+      "instruction": "ADD_R",
+      "parameters": {
+        "instruction": "ADD_R",
+        "enable": "SM0.0",
+        "IN1": 1.5,
+        "IN2": "VD6440",
+        "OUT": "VD6444"
+      },
+      "cell_types": [
+        0,
+        20,
+        330
+      ],
+      "parallel": false,
+      "network": 35
+    },
+    {
+      "instruction": "SUB_R",
+      "parameters": {
+        "instruction": "SUB_R",
+        "enable": "SM0.0",
+        "IN1": 1.5,
+        "IN2": "VD6440",
+        "OUT": "VD6448"
+      },
+      "cell_types": [
+        0,
+        20,
+        331
+      ],
+      "parallel": false,
+      "network": 36
+    },
+    {
+      "instruction": "MUL_R",
+      "parameters": {
+        "instruction": "MUL_R",
+        "enable": "SM0.0",
+        "IN1": 1.5,
+        "IN2": "VD6440",
+        "OUT": "VD6452"
+      },
+      "cell_types": [
+        0,
+        20,
+        332
+      ],
+      "parallel": false,
+      "network": 37
+    },
+    {
+      "instruction": "DIV_R",
+      "parameters": {
+        "instruction": "DIV_R",
+        "enable": "SM0.0",
+        "IN1": 1.5,
+        "IN2": "VD6440",
+        "OUT": "VD6456"
+      },
+      "cell_types": [
+        0,
+        20,
+        333
+      ],
+      "parallel": false,
+      "network": 38
+    },
+    {
+      "instruction": "BLKMOV_W",
+      "parameters": {
+        "instruction": "BLKMOV_W",
+        "enable": "SM0.0",
+        "IN": "VW6500",
+        "N": 3,
+        "OUT": "VW6510"
+      },
+      "cell_types": [
+        0,
+        20,
+        420
+      ],
+      "parallel": false,
+      "network": 39
+    },
+    {
+      "instruction": "INV_DW",
+      "parameters": {
+        "instruction": "INV_DW",
+        "enable": "SM0.0",
+        "IN": "VD6520",
+        "OUT": "VD6524"
+      },
+      "cell_types": [
+        0,
+        20,
+        382
+      ],
+      "parallel": false,
+      "network": 40
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": [
+          "VW6400 >= 5",
+          "VW6400 <> 7",
+          "VW6400 == 6",
+          "VW6400 > 5",
+          "VW6400 < 9",
+          "VW6400 <= VW6402"
+        ],
+        "IN": 1,
+        "OUT": "VW6530"
+      },
+      "cell_types": [
+        0,
+        176,
+        177,
+        178,
+        179,
+        416
+      ],
+      "parallel": false,
+      "network": 41
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "VB6532 >= 10",
+        "IN": 2,
+        "OUT": "VW6534"
+      },
+      "cell_types": [
+        0,
+        172,
+        416
+      ],
+      "parallel": false,
+      "network": 42
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "I0.0",
+        "OUT": "Q2.0"
+      },
+      "cell_types": [
+        20,
+        27
+      ],
+      "parallel": false,
+      "network": 43
+    },
+    {
+      "instruction": "MOV_B",
+      "parameters": {
+        "instruction": "MOV_B",
+        "enable": "M5.0",
+        "IN": "IB1",
+        "OUT": "QB3"
+      },
+      "cell_types": [
+        0,
+        20,
+        415
+      ],
+      "parallel": false,
+      "network": 44
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": "IW2",
+        "OUT": "MW6"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 45
+    },
+    {
+      "instruction": "MOV_DW",
+      "parameters": {
+        "instruction": "MOV_DW",
+        "enable": "SM0.0",
+        "IN": "VD6520",
+        "OUT": "MD8"
+      },
+      "cell_types": [
+        0,
+        20,
+        417
+      ],
+      "parallel": false,
+      "network": 46
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": "Clock_1s",
+        "OUT": "M5.1",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        29
+      ],
+      "parallel": false,
+      "network": 47
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": "SM0.1",
+        "OUT": "M5.2",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        29
+      ],
+      "parallel": false,
+      "network": 48
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          "V6401.0",
+          "P"
+        ],
+        "OUT": "EXT_RunLamp"
+      },
+      "cell_types": [
+        20,
+        25,
+        27
+      ],
+      "parallel": false,
+      "network": 49
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "EXT_Enable",
+        "IN": 1234,
+        "OUT": "EXT_Speed"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 50
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "EXT_RunLamp",
+        "OUT": "CPU_输出17"
+      },
+      "cell_types": [
+        20,
+        27
+      ],
+      "parallel": false,
+      "network": 51
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "SM0.1",
+        "OUT": "V6801.0",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 52
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "SM0.1",
+        "OUT": "V6801.1",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 53
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6800.4",
+        "OUT": "V6801.1",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 54
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": [
+          "V6800.0",
+          "P",
+          "!V6800.1",
+          "!V6800.2",
+          "!V6801.1",
+          "!V6800.3"
+        ],
+        "OUT": "V6801.0",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        21,
+        25,
+        29
+      ],
+      "parallel": false,
+      "network": 55
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6800.1",
+        "OUT": "V6801.0",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 56
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6800.2",
+        "OUT": "V6801.0",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 57
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6800.3",
+        "OUT": "V6801.0",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 58
+    },
+    {
+      "instruction": "TON",
+      "parameters": {
+        "instruction": "TON",
+        "enable": [
+          "V6801.0",
+          "!V6800.3"
+        ],
+        "T": "T101",
+        "PT": 50
+      },
+      "cell_types": [
+        20,
+        21,
+        500
+      ],
+      "parallel": false,
+      "time_base_ms": 100,
+      "network": 59
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": "T101",
+        "OUT": "V6801.1",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        29
+      ],
+      "parallel": false,
+      "network": 60
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": "V6800.2",
+        "OUT": "V6801.1",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        29
+      ],
+      "parallel": false,
+      "network": 61
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6801.1",
+        "OUT": "V6801.0",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 62
+    },
+    {
+      "instruction": "INC_W",
+      "parameters": {
+        "instruction": "INC_W",
+        "enable": "V6801.0",
+        "IN": "VW6810",
+        "OUT": "VW6810",
+        "edge": true
+      },
+      "cell_types": [
+        0,
+        20,
+        25,
+        356
+      ],
+      "parallel": false,
+      "network": 63
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": 0,
+        "OUT": "VW6812"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 64
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "V6801.0",
+        "IN": 1,
+        "OUT": "VW6812"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 65
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "V6801.1",
+        "IN": 2,
+        "OUT": "VW6812"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 66
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "SM0.1",
+        "OUT": "Q2.2",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 67
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": [
+          "V6900.0",
+          "P",
+          "!V6900.1",
+          "!V6900.2"
+        ],
+        "OUT": "Q2.2",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        21,
+        25,
+        29
+      ],
+      "parallel": false,
+      "network": 68
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6900.1",
+        "OUT": "Q2.2",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 69
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6900.2",
+        "OUT": "Q2.2",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 70
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": [
+          "V6901.0",
+          "P",
+          "!V6901.2",
+          "!Q2.4",
+          "!V6901.1"
+        ],
+        "OUT": "Q2.3",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        21,
+        25,
+        29
+      ],
+      "parallel": false,
+      "network": 71
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": [
+          "V6901.1",
+          "P",
+          "!V6901.2",
+          "!Q2.3",
+          "!V6901.0"
+        ],
+        "OUT": "Q2.4",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        21,
+        25,
+        29
+      ],
+      "parallel": false,
+      "network": 72
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6901.2",
+        "OUT": "Q2.3",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 73
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "V6901.2",
+        "OUT": "Q2.4",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 74
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": [
+          "V6902.0",
+          "V6902.1"
+        ],
+        "OUT": "V6902.2",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        29
+      ],
+      "parallel": false,
+      "network": 75
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "!V6902.0",
+        "OUT": "V6902.2",
+        "N": 1
+      },
+      "cell_types": [
+        21,
+        32
+      ],
+      "parallel": false,
+      "network": 76
+    },
+    {
+      "instruction": "RESET",
+      "parameters": {
+        "instruction": "RESET",
+        "enable": "SM0.0",
+        "OUT": "Q2.5",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        32
+      ],
+      "parallel": false,
+      "network": 77
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": [
+          "V6902.0",
+          "SM0.5"
+        ],
+        "OUT": "Q2.5",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        29
+      ],
+      "parallel": false,
+      "network": 78
+    },
+    {
+      "instruction": "SET",
+      "parameters": {
+        "instruction": "SET",
+        "enable": [
+          "V6902.0",
+          "V6902.2"
+        ],
+        "OUT": "Q2.5",
+        "N": 1
+      },
+      "cell_types": [
+        20,
+        29
+      ],
+      "parallel": false,
+      "network": 79
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": [
+          "VW6910 == 2",
+          "V6903.3",
+          "V6903.4"
+        ],
+        "IN": 0,
+        "OUT": "VW6910"
+      },
+      "cell_types": [
+        0,
+        20,
+        176,
+        416
+      ],
+      "parallel": false,
+      "network": 80
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": [
+          "VW6910 == 1",
+          "V6903.2"
+        ],
+        "IN": 2,
+        "OUT": "VW6910"
+      },
+      "cell_types": [
+        0,
+        20,
+        176,
+        416
+      ],
+      "parallel": false,
+      "network": 81
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": [
+          "VW6910 == 0",
+          "V6903.0",
+          "P"
+        ],
+        "IN": 1,
+        "OUT": "VW6910"
+      },
+      "cell_types": [
+        0,
+        20,
+        25,
+        176,
+        416
+      ],
+      "parallel": false,
+      "network": 82
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "V6903.1",
+        "IN": 0,
+        "OUT": "VW6910"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 83
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VW6910 == 1",
+        "OUT": "Q2.6"
+      },
+      "cell_types": [
+        27,
+        176
+      ],
+      "parallel": false,
+      "network": 84
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "VW6910 == 2",
+        "OUT": "Q2.7"
+      },
+      "cell_types": [
+        27,
+        176
+      ],
+      "parallel": false,
+      "network": 85
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": false,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "468f36d088a89a08339c7bc68b579ec46a54b8f58ff2bba7b62b5223749b939c",
+  "symbols_added": [
+    {
+      "name": "EXT_RunLamp",
+      "address": "V6602.1",
+      "table": "表格 1",
+      "row": 0,
+      "filled_blank_row": true
+    },
+    {
+      "name": "EXT_Speed",
+      "address": "VW6600",
+      "table": "表格 1",
+      "row": 1,
+      "filled_blank_row": true
+    },
+    {
+      "name": "EXT_Enable",
+      "address": "V6602.0",
+      "table": "表格 1",
+      "row": 2,
+      "filled_blank_row": true
+    }
+  ],
+  "edited_networks": [
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "SM0.0",
+        "IN": 7,
+        "OUT": "VW6700"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "network": 1,
+      "action": "replace",
+      "new_position": 1
+    },
+    {
+      "network": 2,
+      "action": "delete"
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

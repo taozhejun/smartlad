@@ -1,0 +1,9 @@
+{
+  "source": "samples/sample30.smart",
+  "output": "demo.smart",
+  "profinet": {
+    "name": "plc200-line2",
+    "gateway": "0.0.0.0",
+    "ip": "192.168.2.50"
+  }
+}

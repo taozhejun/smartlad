@@ -1,0 +1,91 @@
+{
+  "output": "symbol_cleanup.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          {
+            "or": [
+              [
+                "SPD_Low",
+                "M1_Run"
+              ],
+              "DEMO_Run"
+            ]
+          }
+        ],
+        "OUT": "V7302.0",
+        "comment": "重叠的位符号；短分支触点靠左、导线补在右边"
+      },
+      "cell_types": [
+        1,
+        20,
+        27
+      ],
+      "parallel": true,
+      "comment": "重叠的位符号；短分支触点靠左、导线补在右边",
+      "network": 31
+    },
+    {
+      "instruction": "MOV_W",
+      "parameters": {
+        "instruction": "MOV_W",
+        "enable": "Always_On",
+        "IN": "Total_Hi",
+        "OUT": "VW7890",
+        "comment": "重叠的字符号"
+      },
+      "cell_types": [
+        0,
+        20,
+        416
+      ],
+      "parallel": false,
+      "comment": "重叠的字符号",
+      "network": 32
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "6a1d0053346ecfc6b64b55728888a32d94e88ef0e2cc94880628d3cf38a7e54b",
+  "delete_symbol_tables": [
+    {
+      "name": "表格 1",
+      "number": 0,
+      "rows": 5,
+      "symbols": 0
+    }
+  ],
+  "symbols_added": [
+    {
+      "name": "SPD_Low",
+      "address": "V7310.0",
+      "table": "test",
+      "row": 10,
+      "filled_blank_row": false,
+      "overlaps": [
+        "DEMO_Speed"
+      ]
+    },
+    {
+      "name": "Total_Hi",
+      "address": "VW7312",
+      "table": "test",
+      "row": 11,
+      "filled_blank_row": false,
+      "overlaps": [
+        "DEMO_Total"
+      ]
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

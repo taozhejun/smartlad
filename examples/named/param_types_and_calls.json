@@ -1,0 +1,33 @@
+{
+  "source": "../../samples/sample31.smart",
+  "output": "../output/param_types_and_calls.smart",
+  "sbr_params": [
+    {"pou": "SBR_0", "name": "P_BYTE", "dir": "IN", "type": "BYTE", "before": "TESTIN", "comment": "字节输入"},
+    {"pou": "SBR_0", "name": "P_WORD", "dir": "IN", "type": "WORD", "before": "TESTIN"},
+    {"pou": "SBR_0", "name": "P_INT", "dir": "IN", "type": "INT", "before": "TESTIN", "comment": "整数输入"},
+    {"pou": "SBR_0", "name": "P_DWORD", "dir": "IN", "type": "DWORD", "before": "TESTIN"},
+    {"pou": "SBR_0", "name": "P_DINT", "dir": "IN", "type": "DINT", "before": "TESTIN"},
+    {"pou": "SBR_0", "name": "P_REAL", "dir": "IN", "type": "REAL", "before": "TESTIN", "comment": "real input"},
+    {"pou": "SBR_0", "name": "P_STR", "dir": "IN", "type": "STRING", "before": "TESTIN"},
+    {"pou": "SBR_0", "name": "P_IOB", "dir": "IN_OUT", "type": "BYTE"},
+    {"pou": "SBR_0", "name": "P_IOW", "dir": "IN_OUT", "type": "WORD"},
+    {"pou": "SBR_0", "name": "P_OB", "dir": "OUT", "type": "BYTE"},
+    {"pou": "SBR_0", "name": "P_OW", "dir": "OUT", "type": "WORD", "comment": "字输出"},
+    {"pou": "SBR_0", "name": "T_BOOL", "dir": "TEMP", "type": "BOOL"},
+    {"pou": "SBR_0", "name": "T_INT", "dir": "TEMP", "type": "INT"},
+    {"pou": "SBR_0", "name": "T_DW", "dir": "TEMP", "type": "DWORD"}
+  ],
+  "main_temps": [
+    {"name": "T_STR", "type": "DWORD"}
+  ],
+  "instructions": [
+    {"instruction": "CALL", "pou": "SBR_0", "enable": "V3100.0", "title": "调用SBR_0（地址）",
+     "bindings": {"P_BYTE": "VB3110", "P_WORD": "VW3112", "P_INT": "VW3114", "P_DWORD": "VD3116", "P_DINT": "VD3120", "P_REAL": "VD3124", "P_STR": "#T_STR",
+                  "TESTIN": "V3100.1", "TESTIN1": "V3101.0", "TESTINOUT": "V3101.1", "TESTINOUT1": "V3101.2", "P_IOB": "VB3130", "P_IOW": "VW3132",
+                  "TESTOUT": "V3102.0", "TESTOUT1": "V3102.1", "P_OB": "VB3134", "P_OW": "VW3136"}},
+    {"instruction": "CALL", "pou": "SBR_0", "enable": {"or": ["V3100.2", "V3100.3"]}, "title": "调用SBR_0（常数、并联条件）",
+     "bindings": {"P_BYTE": "VB3140", "P_WORD": "VW3142", "P_INT": -123, "P_DWORD": "VD3144", "P_DINT": 100000, "P_REAL": 2.5, "P_STR": "#T_STR",
+                  "TESTIN": "V3100.4", "TESTIN1": "V3103.0", "TESTINOUT": "V3103.1", "TESTINOUT1": "V3103.2", "P_IOB": "VB3150", "P_IOW": "VW3152",
+                  "TESTOUT": "V3104.0", "TESTOUT1": "V3104.1", "P_OB": "VB3154", "P_OW": "VW3156"}}
+  ]
+}

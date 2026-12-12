@@ -1,0 +1,64 @@
+{
+  "output": "io_symbols.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": [
+          "启动按钮",
+          "!CPU_输入1"
+        ],
+        "OUT": "运行指示灯",
+        "comment": "用改名后的 I/O 符号"
+      },
+      "cell_types": [
+        20,
+        21,
+        27
+      ],
+      "parallel": false,
+      "comment": "用改名后的 I/O 符号",
+      "network": 33
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "3ffff4ffcb8b1a624523587ed5da04cd1f672f16396778d26be61c07d27a39e1",
+  "symbol_edits": [
+    {
+      "name": "CPU_输入0",
+      "action": "modify",
+      "table": "I/O 符号",
+      "row": 0,
+      "rename": "启动按钮",
+      "comment": "I0.0 现场启动按钮",
+      "io": true
+    },
+    {
+      "name": "CPU_输入1",
+      "action": "modify",
+      "table": "I/O 符号",
+      "row": 1,
+      "comment": "I0.1 只改注释",
+      "io": true
+    },
+    {
+      "name": "CPU_输出7",
+      "action": "modify",
+      "table": "I/O 符号",
+      "row": 43,
+      "rename": "运行指示灯",
+      "comment": "Q0.7 运行指示",
+      "io": true
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

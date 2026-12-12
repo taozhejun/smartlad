@@ -1,0 +1,11 @@
+[project]
+name = "smartlad"
+version = "0.26.0"
+description = "Offline editing of Siemens S7-200 SMART (.smart) project files from JSON configs"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["smart_decode", "smart_named", "smart_sim", "smart_generate", "smart_writer"]

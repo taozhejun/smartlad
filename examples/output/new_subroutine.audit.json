@@ -1,0 +1,150 @@
+{
+  "output": "new_subroutine.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "阀门控制",
+        "enable": "SM0.0"
+      },
+      "pou": "阀门控制",
+      "number": 2,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "network": 26
+    },
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_1",
+        "enable": "SM0.0"
+      },
+      "pou": "SBR_1",
+      "number": 1,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "network": 27
+    },
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "SBR_0",
+        "enable": "SM0.0"
+      },
+      "pou": "SBR_0",
+      "number": 0,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "network": 28
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": false,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "8e056f10c4f0b28dd1550e08b9a71a1063bbe83561b9acfc5914e85c0d48650f",
+  "edited_networks": [
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "I0.3",
+        "OUT": "Q0.3"
+      },
+      "cell_types": [
+        20,
+        27
+      ],
+      "parallel": false,
+      "network": 1,
+      "action": "replace",
+      "new_position": 1,
+      "pou": "SBR_1",
+      "comment": "新子程序自带10个空网络，可以直接替换"
+    }
+  ],
+  "new_pous": [
+    {
+      "name": "SBR_1",
+      "number": 1,
+      "networks": 10,
+      "after": "SBR_0"
+    },
+    {
+      "name": "阀门控制",
+      "number": 2,
+      "networks": 10,
+      "after": "SBR_1"
+    }
+  ],
+  "sbr_networks": [
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "I0.0",
+        "OUT": "Q0.0",
+        "comment": "追加在第10个空网络后面"
+      },
+      "cell_types": [
+        20,
+        27
+      ],
+      "parallel": false,
+      "comment": "追加在第10个空网络后面",
+      "pou": "阀门控制",
+      "network": 11
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "I0.1",
+        "OUT": "Q0.1"
+      },
+      "cell_types": [
+        20,
+        27
+      ],
+      "parallel": false,
+      "pou": "阀门控制",
+      "network": 12
+    },
+    {
+      "instruction": "COIL",
+      "parameters": {
+        "instruction": "COIL",
+        "enable": "I0.2",
+        "OUT": "Q0.2"
+      },
+      "cell_types": [
+        20,
+        27
+      ],
+      "parallel": false,
+      "pou": "SBR_0",
+      "network": 11
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

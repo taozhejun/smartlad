@@ -1,0 +1,41 @@
+{
+  "output": "symbol_rename_used.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "33c3741ffec016efba00b8c4bcc67510cd5b4105c89fcd6c17afe18999c92060",
+  "symbol_edits": [
+    {
+      "name": "DEMO_Stop",
+      "action": "modify",
+      "table": "test",
+      "row": 6,
+      "rename": "停止按钮_改名后",
+      "program_refs_renamed": true
+    },
+    {
+      "name": "DEMO_Speed",
+      "action": "modify",
+      "table": "test",
+      "row": 8,
+      "rename": "SPD",
+      "program_refs_renamed": true
+    },
+    {
+      "action": "program_refs",
+      "renamed": {
+        "DEMO_Stop": "停止按钮_改名后",
+        "DEMO_Speed": "SPD"
+      },
+      "operands": 2
+    }
+  ],
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}

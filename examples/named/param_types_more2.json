@@ -1,0 +1,25 @@
+{
+  "source": "../../samples/sample31.smart",
+  "output": "../output/param_types_more2.smart",
+  "sbr_params": [
+    {"pou": "SBR_0", "name": "OUT_INT", "dir": "OUT", "type": "INT", "comment": "整数输出"},
+    {"pou": "SBR_0", "name": "OUT_DW", "dir": "OUT", "type": "DWORD"},
+    {"pou": "SBR_0", "name": "OUT_DW2", "dir": "OUT", "type": "DWORD"},
+    {"pou": "SBR_0", "name": "TMP_B", "dir": "TEMP", "type": "BYTE"},
+    {"pou": "SBR_0", "name": "TMP_W", "dir": "TEMP", "type": "WORD", "comment": "字临时"},
+    {"pou": "SBR_0", "name": "TMP_DI", "dir": "TEMP", "type": "DINT"},
+    {"pou": "SBR_0", "name": "TMP_R", "dir": "TEMP", "type": "REAL"}
+  ],
+  "main_temps": [
+    {"name": "T_INT", "type": "INT"},
+    {"name": "T_DW", "type": "DWORD"}
+  ],
+  "instructions": [
+    {"instruction": "CALL", "pou": "SBR_0", "enable": "V3400.0", "title": "OUT INT/DWORD绑V区，OUT比左侧参数多",
+     "bindings": {"TESTIN": "V3400.1", "TESTIN1": "V3401.0", "TESTINOUT": "V3401.1", "TESTINOUT1": "V3401.2",
+                  "TESTOUT": "V3401.3", "TESTOUT1": "V3401.4", "OUT_INT": "VW3410", "OUT_DW": "VD3412", "OUT_DW2": "VD3416"}},
+    {"instruction": "CALL", "pou": "SBR_0", "enable": {"or": ["V3400.2", "V3400.3"]}, "title": "OUT INT/DWORD绑临时变量",
+     "bindings": {"TESTIN": {"or": ["V3400.4", "V3400.5"]}, "TESTIN1": "V3402.0", "TESTINOUT": "V3402.1", "TESTINOUT1": "V3402.2",
+                  "TESTOUT": "V3402.3", "TESTOUT1": "V3402.4", "OUT_INT": "#T_INT", "OUT_DW": "#T_DW", "OUT_DW2": "VD3420"}}
+  ]
+}

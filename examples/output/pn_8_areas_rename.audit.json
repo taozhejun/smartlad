@@ -1,0 +1,134 @@
+{
+  "output": "pn_8_areas_rename.smart",
+  "modules": [],
+  "networks": [],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "94764b8592e20130b4ab4c6cf3120a4be6458a5fc78b0a9915e3e2438101ce82",
+  "profinet": {
+    "name_before": "plc200b2",
+    "name": "plc200b2",
+    "ip_before": "192.168.41.18",
+    "subnet_mask_before": "255.255.255.0",
+    "gateway_before": "192.168.41.100",
+    "ip": "192.168.41.18",
+    "subnet_mask": "255.255.255.0",
+    "gateway": "192.168.41.100",
+    "mask_changed": false,
+    "transfer_before": [
+      {
+        "name": "传送区01",
+        "type": "I",
+        "address": 1152,
+        "length": 40
+      },
+      {
+        "name": "传送区02",
+        "type": "Q",
+        "address": 1152,
+        "length": 40
+      },
+      {
+        "name": "传送区03",
+        "type": "I",
+        "address": 1192,
+        "length": 1
+      },
+      {
+        "name": "传送区04",
+        "type": "I",
+        "address": 1193,
+        "length": 1
+      },
+      {
+        "name": "传送区05",
+        "type": "I",
+        "address": 1194,
+        "length": 1
+      },
+      {
+        "name": "传送区06",
+        "type": "I",
+        "address": 1195,
+        "length": 1
+      },
+      {
+        "name": "传送区07",
+        "type": "I",
+        "address": 1196,
+        "length": 1
+      },
+      {
+        "name": "传送区08",
+        "type": "Q",
+        "address": 1192,
+        "length": 1
+      }
+    ],
+    "transfer": [
+      {
+        "name": "PN输入1",
+        "type": "I",
+        "address": 1152,
+        "length": 40
+      },
+      {
+        "name": "PN输出1",
+        "type": "Q",
+        "address": 1152,
+        "length": 40
+      },
+      {
+        "name": "PN输入2",
+        "type": "I",
+        "address": 1192,
+        "length": 1
+      },
+      {
+        "name": "PN输入3",
+        "type": "I",
+        "address": 1193,
+        "length": 1
+      },
+      {
+        "name": "PN输入4",
+        "type": "I",
+        "address": 1194,
+        "length": 1
+      },
+      {
+        "name": "PN输入5",
+        "type": "I",
+        "address": 1195,
+        "length": 1
+      },
+      {
+        "name": "PN输入6",
+        "type": "I",
+        "address": 1196,
+        "length": 1
+      },
+      {
+        "name": "PN输出2",
+        "type": "Q",
+        "address": 1192,
+        "length": 1
+      }
+    ],
+    "transfer_changed": true,
+    "transfer_areas_changed": true,
+    "missing_addresses": [],
+    "notes": [
+      "PN 控制器侧（如 S7-1200/1500 的 TIA 工程）里的设备名/IP 要改成一致",
+      "PN 控制器侧的 IDevice 传送区（个数、I/O 长度与地址）也要按新设置改；程序里读写传送区的 IB/QB 地址请自行核对",
+      "有长度小于 40 的传送区：IO 数据不足 40 字节时补到 40（与 Micro/WIN 样本一致）"
+    ]
+  },
+  "address_check": {
+    "mode": "warn",
+    "warnings": []
+  }
+}

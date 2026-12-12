@@ -1,0 +1,88 @@
+{
+  "output": "add_modbus_library.smart",
+  "modules": [],
+  "networks": [
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "MBUS_CTRL",
+        "enable": "SM0.0",
+        "bindings": {
+          "Mode": "SM0.0",
+          "Baud": 9600,
+          "Parity": 2,
+          "Port": 0,
+          "Timeout": 1000,
+          "Done": "V3100.0",
+          "Error": "VB3101"
+        },
+        "comment": "Modbus 主站初始化（9600, 偶校验, 端口0）"
+      },
+      "pou": "MBUS_CTRL",
+      "number": 0,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "comment": "Modbus 主站初始化（9600, 偶校验, 端口0）",
+      "network": 3
+    },
+    {
+      "instruction": "CALL",
+      "parameters": {
+        "instruction": "CALL",
+        "pou": "MBUS_MSG",
+        "enable": "V3100.0",
+        "bindings": {
+          "First": "V3102.0",
+          "Slave": 1,
+          "RW": 0,
+          "Addr": 40001,
+          "Count": 10,
+          "DataPtr": "&VB3200",
+          "Done": "V3102.1",
+          "Error": "VB3103"
+        },
+        "comment": "读 1 号从站 40001 起 10 个字到 VB3200"
+      },
+      "pou": "MBUS_MSG",
+      "number": 1,
+      "cell_types": [
+        1,
+        20,
+        1001
+      ],
+      "parallel": false,
+      "comment": "读 1 号从站 40001 起 10 个字到 VB3200",
+      "network": 4
+    }
+  ],
+  "offline_verified": true,
+  "source_unchanged": true,
+  "existing_networks_preserved": true,
+  "official_compile_verified": false,
+  "plc_runtime_verified": false,
+  "sha256": "5155e864fc093767acea91d8b0927195cb48c01aefcc60e93d2f1b5c92cdeb25",
+  "library_added": {
+    "name": "modbus_rtu_master",
+    "base": "VB4000",
+    "range": "VB4000~VB4285",
+    "numbers": {
+      "MBUS_CTRL": 0,
+      "MBUS_MSG": 1,
+      "MBUSM1": 2,
+      "MBUSM2_INT": 0
+    },
+    "after_existing_sbr": false,
+    "after_existing_int": false,
+    "base_moved": false,
+    "overlap_warnings": []
+  },
+  "address_check": {
+    "mode": "error",
+    "warnings": []
+  }
+}
